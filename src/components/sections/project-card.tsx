@@ -29,14 +29,14 @@ export const ProjectCard = ({
           aria-label={`Open ${project.title}`}
           className="group hover:bg-muted/60 block p-0 transition-[padding] duration-300 hover:p-4"
         >
-          <TiltCard className="aspect-video w-full shadow-lg" max={8}>
+          <TiltCard className="aspect-[5/2] w-full shadow-lg" max={8}>
             <div className="bg-muted border-border relative h-full w-full overflow-hidden rounded-2xl border">
               <img
                 src={project.image}
                 alt={`${project.title} home page`}
                 loading="lazy"
                 width={1280}
-                height={720}
+                height={512}
                 className="h-full w-full object-cover object-top"
               />
               <span className="border-border bg-background/70 text-foreground absolute top-3 right-3 flex size-8 items-center justify-center rounded-full border opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">

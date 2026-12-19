@@ -41,7 +41,7 @@ public/
   apple-touch-icon.png
   og-image.png        1200x630 social card
   manifest.json
-  projects/*.webp     1280x720 screenshots, one per project
+  projects/*.webp     1280x512 screenshots, one per project
 scripts/
   lib/chrome.ts       Chrome resolution + launch, shared by both scripts
   capture-project-screenshots.ts
@@ -66,7 +66,8 @@ To add a project: add an entry, then run `bun run screenshots <slug>` to capture
 Entries added this session:
 
 - `aloysiusadmissions` — Grade 1 admissions portal, `admissions.aloysiuscollege.lk`
-- `aloysiusmgmt` — internal staff/parent platform (attendance, exams, timetables, fees), `mgmt.aloysiuscollege.lk`
+- `aloysiusmgmt` - internal staff/parent platform (attendance, exams, timetables, fees), `mgmt.aloysiuscollege.lk`
+- `samarsol` - handcrafted South Asian fashion storefront, `samar-sol.club` (capture seeds a cart item so `/checkout` renders populated)
 - `bytequest` — inter-school coding programme site, `bytequest.aloysiuscollege.lk`
 - `lithon` — statically-typed Python-syntax language compiler, `project-lithon.github.io`
 

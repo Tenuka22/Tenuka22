@@ -22,7 +22,7 @@ export interface Project {
 
 /**
  * Local project case-study data. Each entry pairs a real, shipped site with a
- * 1280x720 WebP screenshot of its live home page (captured directly from the
+ * 1280x512 (5:2) WebP screenshot of its live page (captured directly from the
  * production URL, stored under `public/projects`).
  */
 export const PROJECTS: Project[] = [
@@ -179,5 +179,24 @@ export const PROJECTS: Project[] = [
     ],
     story:
       "A tyre shop's customers mostly just want to know 'do you have my size, and what do you charge'. The site is built around answering that fast: a straightforward catalog and service list, with a single enquiry path instead of a bloated contact flow.",
+  },
+  {
+    slug: "samarsol",
+    title: "samar.sol",
+    tagline: "Handcrafted South Asian fashion storefront",
+    description:
+      "Sri Lankan fashion brand storefront for handcrafted kurta, saree, suit sets and accessories, with a full catalogue, size finder, wishlist, cart and an order-request checkout priced in LKR.",
+    role: "Website Developer",
+    year: "2026",
+    tech: ["TypeScript", "React", "Tailwind CSS"],
+    url: "https://samar-sol.club/checkout",
+    image: "/projects/samarsol.webp",
+    requirements: [
+      "Prices are listed in LKR, so localized pricing had to stay correct all the way through the cart and checkout",
+      "Customers needed to send an order request as a guest, without being forced to create an account first",
+      "Wishlist, cart and stock had to agree on live availability rather than showing stale catalogue state",
+    ],
+    story:
+      "samar.sol sells handcrafted South Asian clothing, so the storefront keeps the catalogue visual and the buying path short. Because pieces are made to order, checkout is a clear order request that confirms availability over WhatsApp rather than a payment page, with localized pricing and live stock checks so the last step never contradicts what the catalogue promised.",
   },
 ];
