@@ -20,7 +20,7 @@ import { platform } from "node:os";
 import path from "node:path";
 
 import { launch } from "puppeteer-core";
-import type { Browser, Page } from "puppeteer-core";
+import type { Browser } from "puppeteer-core";
 
 import { PROJECTS } from "../src/data/projects";
 
@@ -70,40 +70,6 @@ const delay = (ms: number) => {
   return promise;
 };
 
-/** Sample cart item for samar.sol's `samar-sol-cart` localStorage key. */
-const SAMARSOL_CART_ITEM = {
-  variantId: "6c3dbf06-4ebc-4645-9dc5-958a3f27ef89",
-  productId: "48b337f4-3907-4154-9155-d5914c6a0632",
-  productName: "Citrus summer party set lavender",
-  productSlug: "citrus-summer-party-set-lavender",
-  variantName: "Citrus summer party set lavender",
-  colorName: "East Side",
-  colorHex: "#B69ADD",
-  size: "S",
-  priceCents: 6450,
-  imageUrl:
-    "https://api.samar-sol.club/images/13708844-ce3d-4bdd-b270-c3d234dcac71-7E2BBE95-85E0-4EA5-9FB3-CDC42F4822FF.jpg",
-  quantity: 1,
-};
-
-/**
- * Per-slug setup run before the real navigation. Some pages only render their
- * meaningful state with client-side data in place (a cart, a session, ...).
- */
-const PREPARE: Record<string, (page: Page, project: (typeof PROJECTS)[number]) => Promise<void>> = {
-  // samar.sol's checkout shows "Your bag is empty" without a cart, so seed one
-  // by loading the origin first and writing its localStorage key.
-  samarsol: async (page, project) => {
-    await page.goto(new URL(project.url).origin, {
-      waitUntil: "domcontentloaded",
-      timeout: NAVIGATION_TIMEOUT_MS,
-    });
-    await page.evaluate((item) => {
-      localStorage.setItem("samar-sol-cart", JSON.stringify([item]));
-    }, SAMARSOL_CART_ITEM);
-  },
-};
-
 const captureProject = async (
   browser: Browser,
   project: (typeof PROJECTS)[number]
@@ -111,7 +77,6 @@ const captureProject = async (
   const page = await browser.newPage();
   try {
     await page.setViewport(VIEWPORT);
-    await PREPARE[project.slug]?.(page, project);
     // `load` stalls on sites that hold long-lived connections open (GitHub's
     // live-update sockets, for one), so fall back to `domcontentloaded` plus a
     // short settle rather than failing the capture outright.

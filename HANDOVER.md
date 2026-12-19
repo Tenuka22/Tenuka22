@@ -67,7 +67,7 @@ Entries added this session:
 
 - `aloysiusadmissions` — Grade 1 admissions portal, `admissions.aloysiuscollege.lk`
 - `aloysiusmgmt` - internal staff/parent platform (attendance, exams, timetables, fees), `mgmt.aloysiuscollege.lk`
-- `samarsol` - handcrafted South Asian fashion storefront, `samar-sol.club` (capture seeds a cart item so `/checkout` renders populated)
+- `samarsol` - handcrafted South Asian fashion storefront, `samar-sol.club` (homepage screenshot)
 - `bytequest` — inter-school coding programme site, `bytequest.aloysiuscollege.lk`
 - `lithon` — statically-typed Python-syntax language compiler, `project-lithon.github.io`
 

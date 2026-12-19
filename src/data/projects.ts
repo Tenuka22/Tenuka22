@@ -189,7 +189,7 @@ export const PROJECTS: Project[] = [
     role: "Website Developer",
     year: "2026",
     tech: ["TypeScript", "React", "Tailwind CSS"],
-    url: "https://samar-sol.club/checkout",
+    url: "https://samar-sol.club/",
     image: "/projects/samarsol.webp",
     requirements: [
       "Prices are listed in LKR, so localized pricing had to stay correct all the way through the cart and checkout",
