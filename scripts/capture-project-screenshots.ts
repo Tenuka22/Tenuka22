@@ -26,6 +26,8 @@ import { PROJECTS } from "../src/data/projects";
 
 const VIEWPORT = { width: 1280, height: 512 } as const;
 const DEFAULT_CAPTURE_DELAY_MS = 1500;
+const WAIT_FOR_TEXT_TIMEOUT_MS = 20_000;
+const SLIDE_SETTLE_MS = 1500;
 const NAVIGATION_TIMEOUT_MS = 45_000;
 
 const ROOT_DIR = path.join(import.meta.dirname, "..");
@@ -93,6 +95,34 @@ const captureProject = async (
       });
     }
     await delay(project.captureDelayMs ?? DEFAULT_CAPTURE_DELAY_MS);
+    if (project.captureWhenText) {
+      // Carousels (samar.sol's hero) land on the wrong slide first; wait for the
+      // wanted heading to scroll into view rather than capturing slide one.
+      const deadline = Date.now() + WAIT_FOR_TEXT_TIMEOUT_MS;
+      let found = false;
+      while (Date.now() < deadline) {
+        found = await page.evaluate((needle) => {
+          const wanted = needle.toLowerCase();
+          return [...document.querySelectorAll("h1, h2, h3")].some((heading) => {
+            const rect = heading.getBoundingClientRect();
+            const onScreen =
+              rect.right > 0 &&
+              rect.left < window.innerWidth &&
+              rect.top < window.innerHeight &&
+              rect.bottom > 0;
+            return onScreen && (heading.textContent ?? "").toLowerCase().includes(wanted);
+          });
+        }, project.captureWhenText);
+        if (found) break;
+        // oxlint-disable-next-line no-await-in-loop -- polling on purpose
+        await delay(500);
+      }
+      if (found) {
+        // The heading enters while the slide is still translating; let it settle
+        // so the frame isn't caught mid-transition.
+        await delay(SLIDE_SETTLE_MS);
+      }
+    }
     const buffer = await page.screenshot({ type: "webp", quality: 90 });
     const outPath = path.join(OUTPUT_DIR, `${project.slug}.webp`);
     await writeFile(outPath, buffer);

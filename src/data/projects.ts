@@ -18,6 +18,11 @@ export interface Project {
    * Defaults to 1500ms in the capture script when omitted.
    */
   captureDelayMs?: number;
+  /**
+   * Wait until an on-screen heading contains this text before capturing.
+   * Useful for carousels where the first slide isn't the one you want.
+   */
+  captureWhenText?: string;
 }
 
 /**
@@ -191,6 +196,7 @@ export const PROJECTS: Project[] = [
     tech: ["TypeScript", "React", "Tailwind CSS"],
     url: "https://samar-sol.club/",
     image: "/projects/samarsol.webp",
+    captureWhenText: "signature linen pants",
     requirements: [
       "Prices are listed in LKR, so localized pricing had to stay correct all the way through the cart and checkout",
       "Customers needed to send an order request as a guest, without being forced to create an account first",
