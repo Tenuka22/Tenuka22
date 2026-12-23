@@ -205,4 +205,24 @@ export const PROJECTS: Project[] = [
     story:
       "samar.sol sells handcrafted South Asian clothing, so the storefront keeps the catalogue visual and the buying path short. Because pieces are made to order, checkout is a clear order request that confirms availability over WhatsApp rather than a payment page, with localized pricing and live stock checks so the last step never contradicts what the catalogue promised.",
   },
+  {
+    slug: "inviteme",
+    title: "InviteMe",
+    tagline: "Personal wedding invitations, one link per guest",
+    description:
+      "Wedding invitation platform for Sri Lankan couples: build a designed invitation in minutes, add guests party by party, send each a personal link over WhatsApp and watch opens and RSVPs live from the dashboard.",
+    role: "Full-stack Developer",
+    year: "2026",
+    tech: ["TypeScript", "React", "Cloudflare Workers"],
+    url: "https://invite.tenu22.dev/",
+    captureDelayMs: 6000,
+    image: "/projects/inviteme.webp",
+    requirements: [
+      "Guests open links on small phones in WhatsApp, so every page had to read well on mobile, in English and Sinhala",
+      "Each guest party needed an unguessable link that shows only what concerns them",
+      "Hosts needed to see who opened the invitation and who is coming without chasing replies",
+    ],
+    story:
+      "The product is a designed invitation, not a template form: hosts pick a preset, add guests as singles, couples or groups, and each party gets its own link with the right greeting for its age group. The dashboard keeps a live open and RSVP meter, and the whole stack runs on Cloudflare Workers with D1 so it stays fast and cheap for a one-off event.",
+  },
 ];
