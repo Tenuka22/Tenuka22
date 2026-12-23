@@ -214,7 +214,7 @@ export const PROJECTS: Project[] = [
     role: "Full-stack Developer",
     year: "2026",
     tech: ["TypeScript", "React", "Cloudflare Workers"],
-    url: "https://invite.tenu22.dev/",
+    url: "https://invite-me.tenu22.dev/",
     captureDelayMs: 6000,
     image: "/projects/inviteme.webp",
     requirements: [
