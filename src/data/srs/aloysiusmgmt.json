@@ -1,0 +1,139 @@
+{
+  "slug": "aloysiusmgmt",
+  "title": "School Management System",
+  "summary": "A web app for school staff to manage attendance, timetables, leave, classes and student records.",
+  "area": "education",
+  "private": true,
+  "repo": null,
+  "live": "https://mgmt.aloysiuscollege.lk/",
+  "started": "2026-09",
+  "updated": "2026-12",
+  "commits": 1092,
+  "problem": "A school needs one place for attendance, timetables, leave and student records. Leave needs approval in steps, and that is hard to track by hand.",
+  "contribution": "I built most of the app across 1092 commits, including the attendance, leave, timetable and class screens and the production setup. A co-developer (104 commits) added the Deputy recommendation step and the staff-number request flow to leave.",
+  "users": [
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "goal": "Mark attendance, file leave and see their own timetable"
+    },
+    {
+      "id": "deputy",
+      "name": "Deputy principal",
+      "goal": "Recommend or decide staff leave and review absences"
+    },
+    {
+      "id": "principal",
+      "name": "Principal",
+      "goal": "Make final decisions on leave and see school-wide records"
+    },
+    {
+      "id": "academic-admin",
+      "name": "Academic administrator",
+      "goal": "Maintain classes, periods, academic years and records"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Mark attendance by period",
+      "text": "Teachers record attendance for each class and period, and unmarked days are shown.",
+      "how": "Attendance screens show each day's status and flag days that are still unmarked. An absence counts as unexplained only after its day has passed.",
+      "users": ["teacher", "academic-admin"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Approve leave in steps",
+      "text": "Staff request leave, a deputy recommends it, and the principal makes the final decision.",
+      "how": "The principal decision waits for the deputy recommendation. A deputy's own leave goes straight to the principal.",
+      "users": ["teacher", "deputy", "principal"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Leave balances from entitlements",
+      "text": "Each staff member sees leave days left, based on yearly entitlements and leave already taken.",
+      "how": "Balances are computed when the page loads from the entitlement rules and recorded leave, so changes show at once.",
+      "users": ["teacher", "academic-admin"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Timetables with conflict checks",
+      "text": "Academic staff build class timetables and see clashes between periods.",
+      "how": "The timetable screen detects period conflicts while it is edited.",
+      "users": ["academic-admin"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Classes and academic years",
+      "text": "Academic staff set up classes, academic years and teacher numbers for each year.",
+      "how": "Each academic year has its own classes and subjects. Teacher numbers can be reset for the current year.",
+      "users": ["academic-admin"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Student records and admissions",
+      "text": "The school keeps student records, admissions and school-leaving details in one place.",
+      "how": "Admissions and school-leaving are dialogs on the student record. Student submission links can be audited and backfilled.",
+      "users": ["academic-admin"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Import and export school data",
+      "text": "Administrators export school data to files and import it back.",
+      "how": "Export and import are separate pages that use streamed routes.",
+      "users": ["academic-admin"],
+      "status": "built",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Offline unit tests",
+      "text": "The unit tests run offline."
+    },
+    {
+      "title": "Small screen layouts",
+      "text": "Menus, toolbars and forms are checked on narrow phone-width screens."
+    },
+    {
+      "title": "Shared UI rules",
+      "text": "A lint check compares the UI against a baseline, so new screens follow the shared style."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Teacher files leave",
+      "text": "A teacher sends a leave request with its dates."
+    },
+    {
+      "title": "Deputy recommends",
+      "text": "The deputy recommends the request or removes it before a decision."
+    },
+    {
+      "title": "Principal decides",
+      "text": "The principal approves or rejects only after the recommendation."
+    },
+    {
+      "title": "Balance updates",
+      "text": "The leave balance and the absence records update on the next view."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "React",
+    "TanStack Start",
+    "PostgreSQL",
+    "Drizzle ORM",
+    "Better Auth",
+    "Bun",
+    "Nx"
+  ],
+  "limits": [
+    "Setup needs a PostgreSQL database and several environment values before the app runs."
+  ]
+}

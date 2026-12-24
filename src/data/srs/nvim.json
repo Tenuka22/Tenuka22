@@ -1,0 +1,88 @@
+{
+  "slug": "nvim",
+  "title": "Neovim setup",
+  "summary": "A personal Neovim setup built on LazyVim, with a dark OLED colour scheme and tools for Go, Python and TypeScript.",
+  "area": "tools",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/nvim",
+  "live": null,
+  "started": "2025-09",
+  "updated": "2025-09",
+  "commits": 2,
+  "problem": "A fresh Neovim install needs many plugins and settings before it is useful for daily coding. This setup starts from LazyVim and adds my choices.",
+  "contribution": "I created the setup from the LazyVim starter in one commit, then added my colour scheme, language servers and tools in a second commit.",
+  "users": [
+    {
+      "id": "developer",
+      "name": "Developer",
+      "goal": "Code in Go, Python and TypeScript in Neovim without setting up plugins by hand."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Dark colour scheme",
+      "text": "The editor must use a dark OLED colour scheme.",
+      "how": "The plugin file loads the oldworld.nvim colour scheme with its OLED variant.",
+      "users": ["developer"],
+      "status": "built",
+      "source": "lua/plugins/custom.lua"
+    },
+    {
+      "title": "Language servers",
+      "text": "Python and TypeScript files must get their language servers.",
+      "how": "The plugin file enables ruff for Python, vtsls for TypeScript and tailwindcss for styling.",
+      "users": ["developer"],
+      "status": "built",
+      "source": "lua/plugins/custom.lua"
+    },
+    {
+      "title": "Tools installed by Mason",
+      "text": "The Go, Python and JavaScript tools must install on first start.",
+      "how": "The Mason ensure_installed list names the formatters, linters and debug adapters. Treesitter installs the Go parsers.",
+      "users": ["developer"],
+      "status": "built",
+      "source": "lua/plugins/custom.lua"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Plain Lua config",
+      "text": "All settings are Lua files under the config folder, loaded by lazy.nvim."
+    },
+    {
+      "title": "Locked plugins",
+      "text": "Plugin versions are recorded in a lock file, so installs repeat."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Start",
+      "text": "Neovim loads init.lua and the lazy.nvim plugin manager."
+    },
+    {
+      "title": "Plugins",
+      "text": "lazy.nvim loads LazyVim and the custom plugin file."
+    },
+    {
+      "title": "Tools",
+      "text": "Mason installs the tools on the list."
+    },
+    {
+      "title": "Edit",
+      "text": "Language servers and parsers start for each file type."
+    }
+  ],
+  "stack": [
+    "Lua",
+    "Neovim",
+    "LazyVim",
+    "lazy.nvim",
+    "Mason",
+    "Treesitter",
+    "mini.icons"
+  ],
+  "limits": [
+    "The keymaps file holds only comments, so no custom key bindings are set.",
+    "It follows the LazyVim starter closely."
+  ]
+}

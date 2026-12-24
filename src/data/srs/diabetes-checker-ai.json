@@ -1,0 +1,99 @@
+{
+  "slug": "diabetes-checker-ai",
+  "title": "Diabetes Checker AI",
+  "summary": "A small script that labels one patient record as diabetic or non-diabetic, using a saved Keras model.",
+  "area": "ai",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/diabetes-checker-ai",
+  "live": null,
+  "started": "2026-01",
+  "updated": "2026-01",
+  "commits": 2,
+  "problem": "A learner wants to see a trained classifier applied to clinical features.",
+  "contribution": "I wrote the 2 commits from January 2026 that add the model, the dataset, the notebook and the scoring script.",
+  "users": [
+    {
+      "id": "analyst",
+      "name": "Analyst",
+      "goal": "Get a diabetic or non-diabetic label for one patient record."
+    },
+    {
+      "id": "data-scientist",
+      "name": "Data scientist",
+      "goal": "Review the notebook, saved model and dataset."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Label one patient record",
+      "text": "The script labels one patient record as diabetic or non-diabetic.",
+      "how": "It scales eight clinical values with the saved scaler, orders them as saved, and labels the record diabetic at a probability of 0.5 or more.",
+      "users": ["analyst"],
+      "status": "built",
+      "source": "main.py"
+    },
+    {
+      "title": "Keep the trained model",
+      "text": "The trained model is saved in the repo so it can be applied without retraining.",
+      "how": "A Keras model file is stored in the models folder and loaded by the script.",
+      "users": ["analyst"],
+      "status": "built",
+      "source": "models/diabitics.keras"
+    },
+    {
+      "title": "Explore and train in a notebook",
+      "text": "A notebook holds the data exploration and model work.",
+      "how": "A Jupyter notebook sits next to the script.",
+      "users": ["data-scientist"],
+      "status": "partial",
+      "source": "diabities-model.ipynb"
+    },
+    {
+      "title": "Bundle the dataset",
+      "text": "The dataset used for the model is kept in the repo.",
+      "how": "The data is stored as an ARFF file in the datasets folder.",
+      "users": ["data-scientist"],
+      "status": "built",
+      "source": "datasets/dataset_37_diabetes.arff"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Fixed feature order",
+      "text": "The feature order comes from a saved file and is applied before scaling and prediction."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Load",
+      "text": "The script loads the scaler, the feature order and the model."
+    },
+    {
+      "title": "Scale",
+      "text": "The eight values are scaled in the saved order."
+    },
+    {
+      "title": "Predict",
+      "text": "The model returns a probability."
+    },
+    {
+      "title": "Label",
+      "text": "The script prints diabetic or non-diabetic."
+    }
+  ],
+  "stack": [
+    "Python",
+    "TensorFlow",
+    "Keras",
+    "scikit-learn",
+    "pandas",
+    "joblib",
+    "seaborn",
+    "Jupyter"
+  ],
+  "limits": [
+    "The patient record is hard-coded in main.py. There is no input file or batch scoring.",
+    "It is a script, not a library.",
+    "This is an educational prototype. It is not a medical tool and it is not validated for clinical use."
+  ]
+}

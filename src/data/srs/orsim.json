@@ -1,0 +1,121 @@
+{
+  "slug": "orsim",
+  "title": "Orsim",
+  "summary": "A Python simulator for EV3-style robot programs that exports to Open Roberta XML and generates readable Python.",
+  "area": "tools",
+  "private": true,
+  "repo": null,
+  "live": null,
+  "started": "2026-10",
+  "updated": "2026-10",
+  "commits": 8,
+  "problem": "Robotics learners and educators need to run and check EV3-style programs without a robot, and move them between a visual editor and Python.",
+  "contribution": "I wrote the whole library across 8 commits in October 2026: the intermediate form, the simulator, the XML and Python converters, the code generator and the tests.",
+  "users": [
+    {
+      "id": "learner",
+      "name": "Robotics learner",
+      "goal": "Write a robot program in Python and watch it run on a track."
+    },
+    {
+      "id": "educator",
+      "name": "Educator",
+      "goal": "Check a student program in a simulator and move it to a visual editor."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Run programs in a simulator",
+      "text": "A robot program runs on a track image in a simulated EV3-style robot.",
+      "how": "The program is parsed into a shared intermediate form and run by an interpreter that moves the simulated robot.",
+      "users": ["learner", "educator"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Show the run in a viewer",
+      "text": "The run can be watched in a window.",
+      "how": "A pygame viewer draws the track and the robot as the program runs.",
+      "users": ["learner"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Export to Open Roberta XML",
+      "text": "Programs convert to the Open Roberta XML format and back.",
+      "how": "The XML writer and reader use the same intermediate form as the interpreter. Round-trip tests check the result.",
+      "users": ["educator"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Generate readable Python",
+      "text": "A program can be turned into readable Python code.",
+      "how": "A Python generator writes code from the intermediate form.",
+      "users": ["learner"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Generate EV3dev code",
+      "text": "A program can be turned into code for an EV3dev brick.",
+      "how": "A code generator targets the EV3dev interface.",
+      "users": ["learner"],
+      "status": "partial",
+      "source": null
+    },
+    {
+      "title": "Line-follower playground",
+      "text": "A playground project runs line-follower programs on sample tracks and writes a report.",
+      "how": "A proportional-derivative line follower is run on sample tracks, and a trail report records the result.",
+      "users": ["learner", "educator"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Report block coverage",
+      "text": "A command reports which supported blocks the code handles.",
+      "how": "A coverage command checks the supported block set against the handled blocks.",
+      "users": ["educator"],
+      "status": "built",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Tests",
+      "text": "Tests cover XML round trips, simulator physics, transpiling and code generation."
+    },
+    {
+      "title": "One intermediate form",
+      "text": "The interpreter and the XML writer both read the same intermediate form, so they stay in step."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Write",
+      "text": "The user writes a robot program in Python or loads XML."
+    },
+    {
+      "title": "Parse",
+      "text": "The program is turned into the shared intermediate form."
+    },
+    {
+      "title": "Run",
+      "text": "The simulator runs the program on a track."
+    },
+    {
+      "title": "Export",
+      "text": "The program is written as XML or readable Python."
+    },
+    {
+      "title": "Check",
+      "text": "The coverage command shows which blocks are handled."
+    }
+  ],
+  "stack": ["Python", "pygame", "Open Roberta XML", "EV3dev"],
+  "limits": [
+    "Behaviour is based on one Open Roberta export and on reading the reference project, so block coverage is limited to that set.",
+    "EV3dev code generation has not been checked on a real brick."
+  ]
+}

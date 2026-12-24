@@ -1,0 +1,72 @@
+{
+  "slug": "school-lms",
+  "title": "School LMS",
+  "summary": "A starter repo for a school learning platform: a Rust API and a TanStack web app. Only placeholder code so far.",
+  "area": "education",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/school-lms",
+  "live": null,
+  "started": "2026-07",
+  "updated": "2026-07",
+  "commits": 2,
+  "problem": "A school needs one learning platform. This repo is the first step: a monorepo with an API and a web app.",
+  "contribution": "I created the licence and the starter app in two commits on 14 July 2026.",
+  "users": [
+    {
+      "id": "developer",
+      "name": "Developer",
+      "goal": "Start building the school platform from this base."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Web app starter",
+      "text": "The web app serves a home page.",
+      "how": "A TanStack Start route renders a placeholder home page with a button component.",
+      "users": ["developer"],
+      "status": "partial",
+      "source": "apps/web/src/routes/index.tsx"
+    },
+    {
+      "title": "API starter",
+      "text": "The API answers a root request with a greeting.",
+      "how": "An Actix Web server returns placeholder text on its root path.",
+      "users": ["developer"],
+      "status": "partial",
+      "source": "apps/api/src/main.rs"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Scripts for checks",
+      "text": "The web app defines scripts for type checking, linting and formatting."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Start API",
+      "text": "The developer runs the Rust API locally."
+    },
+    {
+      "title": "Start web",
+      "text": "The developer runs the web app with Vite."
+    },
+    {
+      "title": "Edit",
+      "text": "The developer edits the home route and API code."
+    }
+  ],
+  "stack": [
+    "Rust",
+    "Actix Web",
+    "TypeScript",
+    "React",
+    "TanStack Start",
+    "Tailwind CSS",
+    "Vite"
+  ],
+  "limits": [
+    "No database or login yet.",
+    "The web home page shows placeholder text."
+  ]
+}

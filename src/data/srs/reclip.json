@@ -1,0 +1,114 @@
+{
+  "slug": "reclip",
+  "title": "Reclip",
+  "summary": "A desktop app that records live streams, finds their best moments and turns them into captioned vertical clips for review.",
+  "area": "ai",
+  "private": true,
+  "repo": null,
+  "live": null,
+  "started": "2026-11",
+  "updated": "2026-11",
+  "commits": 21,
+  "problem": "Long livestreams hold a few moments worth sharing. Finding and cutting them by hand takes a long time.",
+  "contribution": "I built the stream sources, the clip review and timeline tools, the alert system and the render path.",
+  "users": [
+    {
+      "id": "editor",
+      "name": "Clip editor",
+      "goal": "Turn long streams into short captioned clips and review them before they go out"
+    },
+    {
+      "id": "archivist",
+      "name": "Archivist",
+      "goal": "Find and search past moments across the streams already recorded"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Record a live stream from a channel",
+      "text": "Start a recording when a channel is live and keep it while the stream runs.",
+      "how": "The app records from the channel URL and keeps the stream file for later review.",
+      "users": ["editor"],
+      "status": "built"
+    },
+    {
+      "title": "Watch channels for new streams",
+      "text": "Keep a watchlist of channels and pick up their streams without a restart.",
+      "how": "The watchlist reloads while the app runs, so channel changes apply at once.",
+      "users": ["editor"],
+      "status": "built"
+    },
+    {
+      "title": "Suggest clips from a stream",
+      "text": "Find likely moments in a stream and queue them for review.",
+      "how": "Speech, chat and audio signals are combined to score moments, and an AI model judges the best ones.",
+      "users": ["editor"],
+      "status": "partial"
+    },
+    {
+      "title": "Review and cut clips on a timeline",
+      "text": "Mark in and out points by hand and create clips from the timeline.",
+      "how": "The timeline lets the editor add, trim and save manual clips next to the suggested ones.",
+      "users": ["editor"],
+      "status": "built"
+    },
+    {
+      "title": "Render captioned vertical clips",
+      "text": "Render each clip in a vertical layout with captions set per layout.",
+      "how": "Each clip is rendered with the caption style chosen for its layout.",
+      "users": ["editor"],
+      "status": "partial"
+    },
+    {
+      "title": "Search past moments",
+      "text": "Search the history of clips and streams by category and text.",
+      "how": "Clips are tagged by category, and history search filters them.",
+      "users": ["archivist"],
+      "status": "built"
+    },
+    {
+      "title": "Alert on stream and clip events",
+      "text": "Show alerts inside the app and as desktop notifications.",
+      "how": "Events show as toasts and in a bell list, and can also raise a desktop notification.",
+      "users": ["editor"],
+      "status": "built"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Tests across the workspace",
+      "text": "The Rust crates include tests, and a golden pipeline test checks the clip output."
+    },
+    {
+      "title": "Each category has its own file",
+      "text": "Each clip category has its own definition file, so the labels stay easy to change."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Add a channel",
+      "text": "The editor adds a channel to the watchlist."
+    },
+    {
+      "title": "Record the stream",
+      "text": "The app records the stream while it is live."
+    },
+    {
+      "title": "Suggest moments",
+      "text": "Signals are scored and likely clips are queued."
+    },
+    {
+      "title": "Review and cut",
+      "text": "The editor adjusts clips on the timeline."
+    },
+    {
+      "title": "Render the clip",
+      "text": "The clip is rendered as a captioned vertical video."
+    }
+  ],
+  "stack": ["Rust", "GPUI", "SQLite", "FFmpeg", "yt-dlp", "ONNX Runtime"],
+  "limits": [
+    "This is a pre-release (0.1.x), so behaviour may change.",
+    "Publishing clips to platforms is not part of the app."
+  ]
+}

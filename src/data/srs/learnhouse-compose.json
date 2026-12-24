@@ -1,0 +1,90 @@
+{
+  "slug": "learnhouse-compose",
+  "title": "LearnHouse compose stacks",
+  "summary": "Docker Compose stacks for running LearnHouse Community Edition on one server with Postgres and Redis.",
+  "area": "systems",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/community-edition",
+  "live": null,
+  "started": "2026-10",
+  "updated": "2026-10",
+  "commits": 2,
+  "problem": "A school that self-hosts LearnHouse needs a stack with a database, a cache and persistent data on one server.",
+  "contribution": "I added a pgvector-backed production stack and a second stack for one school in two commits on 13 October 2026. The upstream LearnHouse team wrote the base compose file and the first commits.",
+  "users": [
+    {
+      "id": "self-hoster",
+      "name": "Self-hoster",
+      "goal": "Run LearnHouse on one server with a domain and persistent data."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Production stack",
+      "text": "A compose file runs the app with a pgvector Postgres database and Redis.",
+      "how": "The production compose file defines the app, the database and Redis as services, with health checks on each.",
+      "users": ["self-hoster"],
+      "status": "built",
+      "source": "docker-compose.production.yml"
+    },
+    {
+      "title": "Persistent data",
+      "text": "Uploaded content and the database survive container rebuilds.",
+      "how": "Named volumes hold the content folder and the database data.",
+      "users": ["self-hoster"],
+      "status": "built",
+      "source": "docker-compose.production.yml"
+    },
+    {
+      "title": "Large uploads through nginx",
+      "text": "The reverse proxy accepts large uploads and WebSocket connections.",
+      "how": "The nginx config sets a 500 MB request body limit, upgrades WebSocket connections and sets a 300 second read timeout.",
+      "users": ["self-hoster"],
+      "status": "built",
+      "source": "extra/nginx.prod.conf"
+    },
+    {
+      "title": "Environment template",
+      "text": "An env template lists the settings a self-hoster must fill in.",
+      "how": "The production env example lists each setting with a placeholder value. The real values stay out of the repo.",
+      "users": ["self-hoster"],
+      "status": "built",
+      "source": ".env.production.example"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Timezone set",
+      "text": "The production containers run with the Asia/Colombo timezone."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Configure",
+      "text": "The self-hoster copies the env template and fills in the domain and admin account."
+    },
+    {
+      "title": "Start",
+      "text": "Docker Compose starts the database, Redis and the app."
+    },
+    {
+      "title": "Proxy",
+      "text": "An outer proxy terminates HTTPS and forwards to the nginx config."
+    },
+    {
+      "title": "Use",
+      "text": "Users sign in on the domain."
+    }
+  ],
+  "stack": [
+    "Docker",
+    "PostgreSQL with pgvector",
+    "Redis",
+    "nginx",
+    "LearnHouse"
+  ],
+  "limits": [
+    "The stack does not terminate HTTPS. An outer proxy must do it.",
+    "The examples use the latest image tag. Pin a tag before production, as the file comments say."
+  ]
+}

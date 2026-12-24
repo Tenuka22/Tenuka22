@@ -1,0 +1,139 @@
+{
+  "slug": "lunabarro",
+  "title": "Luna Barro",
+  "summary": "Online shop for handmade ceramics from Sri Lanka, with discount codes, card checkout and staff order tools.",
+  "area": "commerce",
+  "private": true,
+  "repo": null,
+  "live": "https://lunabarro.com/",
+  "started": "2026-07",
+  "updated": "2026-10",
+  "commits": 108,
+  "problem": "Handmade ceramics sell to people abroad and to hotels and shops. The brand needs one place to sell, take payment and handle custom and wholesale enquiries.",
+  "contribution": "I built the storefront, checkout and order flow, discount codes, and the staff tools for orders and stock.",
+  "users": [
+    {
+      "id": "buyer",
+      "name": "Shopper",
+      "goal": "Find a ceramic piece, pay, and follow the order"
+    },
+    {
+      "id": "business",
+      "name": "Business buyer",
+      "goal": "Ask for a custom or wholesale collection"
+    },
+    {
+      "id": "staff",
+      "name": "Store staff",
+      "goal": "Confirm, ship and track orders and keep stock right"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Browse ceramics by collection",
+      "text": "The shop must show products grouped by collection and category.",
+      "how": "The products and collections routes list active items with their collection and category.",
+      "users": ["buyer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Checkout with held stock",
+      "text": "A shopper must be able to check out a cart and keep the stock while payment is pending.",
+      "how": "Checkout creates a pending order and an active stock reservation for each item.",
+      "users": ["buyer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Card payment through PayHere",
+      "text": "Payment must go through a hosted card gateway, and the order must change only after the gateway confirms it.",
+      "how": "A payment notification handler checks the notice and then marks the order confirmed or failed.",
+      "users": ["buyer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Discount codes at checkout",
+      "text": "A shopper must be able to apply a percentage or fixed discount code.",
+      "how": "Codes are matched in uppercase, checked against the rules, and capped at the subtotal.",
+      "users": ["buyer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Track and cancel an order",
+      "text": "A shopper must see the status of an order and cancel it while it is still pending.",
+      "how": "A return page shows only the order status. Pending orders can be cancelled, and their stock is released.",
+      "users": ["buyer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Staff order status workflow",
+      "text": "Staff must move an order through confirmed, shipped, delivered, cancelled and refunded.",
+      "how": "The admin order router sets the status and stores the confirmed and delivered times.",
+      "users": ["staff"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Custom and wholesale enquiries",
+      "text": "Business buyers must be able to send custom design and wholesale enquiries.",
+      "how": "Forms validate name, email, and project details before they are saved.",
+      "users": ["business"],
+      "status": "built",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Validated forms",
+      "text": "Contact, custom design and wholesale forms check required fields and email format before saving."
+    },
+    {
+      "title": "Exact discount rounding",
+      "text": "Discount amounts are rounded to two decimals and never exceed the subtotal."
+    },
+    {
+      "title": "Checked payment notices",
+      "text": "Payment notices are checked before an order is changed."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Browse",
+      "text": "The shopper picks a piece from a collection."
+    },
+    {
+      "title": "Apply code",
+      "text": "The shopper applies a discount code at checkout."
+    },
+    {
+      "title": "Pay by card",
+      "text": "The shopper pays, and stock is held while the payment is pending."
+    },
+    {
+      "title": "Confirm",
+      "text": "The gateway notice confirms the order."
+    },
+    {
+      "title": "Ship",
+      "text": "Staff mark the order shipped and then delivered."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "TanStack Start",
+    "Hono",
+    "oRPC",
+    "Drizzle ORM",
+    "Cloudflare D1",
+    "Tailwind CSS",
+    "Clerk"
+  ],
+  "limits": [
+    "A pending order can be cancelled only while it is still pending.",
+    "PayHere is the only payment method."
+  ]
+}

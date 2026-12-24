@@ -1,0 +1,146 @@
+{
+  "slug": "siyathra",
+  "title": "Siyathra",
+  "summary": "Classroom management app for schools and tutors, with classes, students, rooms, chats, notes and announcements.",
+  "area": "education",
+  "private": true,
+  "repo": null,
+  "live": null,
+  "started": "2025-04",
+  "updated": "2025-12",
+  "commits": 77,
+  "problem": "Schools and tutors need one place to run classes, share notes and files, and message students, instead of spreading this across chat apps.",
+  "contribution": "I built the web app and the Convex backend in 77 commits from April to December 2025.",
+  "users": [
+    {
+      "id": "admin",
+      "name": "School admin",
+      "goal": "Set up organizations, rooms, classes and students"
+    },
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "goal": "Run classes, share notes and files, and post announcements"
+    },
+    {
+      "id": "student",
+      "name": "Student",
+      "goal": "Find classes, read notes and reply in chats"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Organizations and rooms",
+      "text": "Admins create organizations and class rooms.",
+      "how": "Organization and class room records have create, read, update and delete functions in the backend.",
+      "users": ["admin"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Classes by subject and grade",
+      "text": "Admins create classes with a subject, grade and dates, and users see the classes they belong to.",
+      "how": "Class functions create a class and return the classes for the signed-in user.",
+      "users": ["admin", "teacher", "student"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Student import from CSV",
+      "text": "Admins import classes and students from CSV files.",
+      "how": "The admin page turns each CSV row into a typed record before saving it.",
+      "users": ["admin"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Chats with pins and read receipts",
+      "text": "Users chat in class threads, pin messages and see who has read them.",
+      "how": "Chat functions insert messages, store read state and pin or unpin messages for each thread.",
+      "users": ["teacher", "student"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Notes and files",
+      "text": "Teachers keep notes and upload files for a class.",
+      "how": "Note functions handle create, update and delete, and file functions create an upload link and store the file record.",
+      "users": ["teacher", "student"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Announcements",
+      "text": "Teachers and admins post announcements.",
+      "how": "Announcement functions create, list, update and delete announcements.",
+      "users": ["teacher", "admin"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "System stats",
+      "text": "Admins see totals for the system.",
+      "how": "An analytics function returns system counts for the admin view.",
+      "users": ["admin"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Sign-in user sync",
+      "text": "Users who sign in with the identity provider get a matching user record.",
+      "how": "Backend actions and mutations sync user records from the sign-in provider.",
+      "users": ["admin", "teacher", "student"],
+      "status": "built",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Live data",
+      "text": "Views read from Convex queries, so changes show without a page reload."
+    },
+    {
+      "title": "Typed CSV import",
+      "text": "CSV rows are checked against the backend schema through a zod converter before saving."
+    },
+    {
+      "title": "Lint and format checks",
+      "text": "The repo uses Biome for linting and formatting, and Husky git hooks run checks."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Set up",
+      "text": "The admin creates organizations, rooms and classes."
+    },
+    {
+      "title": "Add students",
+      "text": "The admin imports students from a CSV file."
+    },
+    {
+      "title": "Teach",
+      "text": "The teacher opens a class and shares notes and files."
+    },
+    {
+      "title": "Announce",
+      "text": "The teacher or admin posts an announcement."
+    },
+    {
+      "title": "Chat",
+      "text": "Students and teachers reply in class chats."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "Next.js",
+    "Convex",
+    "Clerk",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "Turborepo",
+    "Biome"
+  ],
+  "limits": [
+    "All data lives in Convex, so moving to another backend would be a rewrite."
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "slug": "aloysiusadmissions",
+  "title": "St. Aloysius' College Admissions",
+  "summary": "A Grade 1 admissions system for a Sri Lankan school: applications, the interview set and interview day.",
+  "area": "education",
+  "private": true,
+  "repo": null,
+  "live": "https://admissions.aloysiuscollege.lk/",
+  "started": "2026-09",
+  "updated": "2026-12",
+  "commits": 248,
+  "problem": "The school must process many Grade 1 applications in fixed stages. Each stage needs checks, and the lists must be published on time.",
+  "contribution": "I built most of this app in 248 commits, including the officer and interview-day screens, the category sorter, and the appeals and waiting-list rules. A co-developer made one commit.",
+  "users": [
+    {
+      "id": "parent",
+      "name": "Parent or guardian",
+      "goal": "Submit an application and follow its progress"
+    },
+    {
+      "id": "subject-officer",
+      "name": "Subject officer",
+      "goal": "Enter applications and build the interview set and schedule"
+    },
+    {
+      "id": "desk-officer",
+      "name": "Desk officer",
+      "goal": "Check documents and record arrivals on interview day"
+    },
+    {
+      "id": "principal",
+      "name": "Principal",
+      "goal": "Enter interview totals and publish the lists"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Application entry by officers",
+      "text": "Subject officers enter each application through a form and record its decision.",
+      "how": "The officer form covers the applicant, the guardians, the residence and the marks. Flags and decisions are kept with each application.",
+      "users": ["subject-officer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Staged locking",
+      "text": "Each admissions stage locks in turn, and a locked stage cannot be changed.",
+      "how": "A locked stage is read-only. Only the highest locked stage can be unlocked, which keeps earlier results fixed.",
+      "users": ["subject-officer", "principal"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Interview set and category seats",
+      "text": "Officers choose which applicants form the interview set for each category.",
+      "how": "A sorter board shows seats by category and redistributes unused seats. A waiting list and shortlist are kept beside it.",
+      "users": ["subject-officer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Interview timetable",
+      "text": "Officers place, move and resize interviews on a timetable with breaks.",
+      "how": "The schedule view places each interview in a slot and keeps breaks fixed.",
+      "users": ["subject-officer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Interview day desks",
+      "text": "Each applicant moves through the desks in order on interview day.",
+      "how": "The desk officer marks arrivals, checks documents and sets approved or on hold. Corrections are recorded as audit marks.",
+      "users": ["desk-officer", "subject-officer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Principal totals and published lists",
+      "text": "The principal enters one total per interview, then publishes the first and second lists.",
+      "how": "Out-of-range marks are flagged, and the total stays hidden until the marks are valid.",
+      "users": ["principal"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Appeals and provisional lists",
+      "text": "Appeals are recorded on a board, and provisional and waiting lists follow the main lists.",
+      "how": "The appeals board records each decision. Provisional lists follow the published rules for refilling places.",
+      "users": ["subject-officer", "principal"],
+      "status": "partial",
+      "source": null
+    },
+    {
+      "title": "Printed mark sheets",
+      "text": "Mark sheets and school printouts are produced as PDF files.",
+      "how": "The mark sheet and printouts are generated as PDFs from the recorded marks.",
+      "users": ["principal"],
+      "status": "built",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Posting rules in tests",
+      "text": "The posting guard and the display window for provisional lists have tests."
+    },
+    {
+      "title": "Every screen has a story",
+      "text": "Officer screens have Storybook stories, and story coverage was closed at 100%."
+    },
+    {
+      "title": "Automatic checks",
+      "text": "A workflow runs type checks, tests and the build on each change."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Officer enters applicant",
+      "text": "The subject officer enters each application and its marks."
+    },
+    {
+      "title": "Interview set chosen",
+      "text": "Officers choose the interview set for each category."
+    },
+    {
+      "title": "Schedule locked",
+      "text": "Interviews are placed on the timetable, then the schedule locks."
+    },
+    {
+      "title": "Desks check applicants",
+      "text": "On interview day each applicant passes the desks in order."
+    },
+    {
+      "title": "Principal publishes",
+      "text": "The principal enters totals and publishes the first and second lists."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "React",
+    "TanStack Start",
+    "PostgreSQL",
+    "Drizzle ORM",
+    "Storybook",
+    "Vercel",
+    "Bun"
+  ],
+  "limits": [
+    "The principal's totals and the printing run in a separate desktop app, not in the web app."
+  ]
+}

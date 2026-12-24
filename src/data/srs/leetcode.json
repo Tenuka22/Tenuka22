@@ -1,0 +1,85 @@
+{
+  "slug": "leetcode",
+  "title": "LeetCode in Rust",
+  "summary": "Rust solutions to six array and two-pointer practice problems, each with unit tests.",
+  "area": "tools",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/leetcode",
+  "live": null,
+  "started": "2025-11",
+  "updated": "2025-11",
+  "commits": 6,
+  "problem": "Practice problems need working answers to check against. This repo holds Rust answers to six array and two-pointer problems, each with tests.",
+  "contribution": "I wrote the six solutions and their unit tests in six commits from 5 to 9 November 2025.",
+  "users": [
+    {
+      "id": "learner",
+      "name": "Learner",
+      "goal": "Check a Rust answer to an array or two-pointer problem against tests."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Two sum",
+      "text": "Find two numbers in a sorted list that add to a target.",
+      "how": "Two pointers move in from both ends of the sorted list, and the function returns the 1-based positions of the pair.",
+      "users": ["learner"],
+      "status": "built",
+      "source": "src/two_pointers/two_sum.rs"
+    },
+    {
+      "title": "Three sum",
+      "text": "Find all unique triplets in a list that sum to zero.",
+      "how": "The list is sorted. For each start value, two pointers search the rest of the list and skip repeated values.",
+      "users": ["learner"],
+      "status": "built",
+      "source": "src/two_pointers/three_sum.rs"
+    },
+    {
+      "title": "Container with most water",
+      "text": "Find the largest area that two bars can hold.",
+      "how": "Two pointers start at both ends. The shorter bar moves inward at each step, and the best area is kept.",
+      "users": ["learner"],
+      "status": "built",
+      "source": "src/array/container_with_most_water.rs"
+    },
+    {
+      "title": "Valid sudoku",
+      "text": "Check a sudoku board for repeated digits in rows, columns and boxes.",
+      "how": "The function checks columns and boxes with sets. The row check is incomplete, and the return value is inverted.",
+      "users": ["learner"],
+      "status": "partial",
+      "source": "src/array/valid_sudoku.rs"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Unit tests",
+      "text": "Each solution has tests in the same file, run with cargo test."
+    },
+    {
+      "title": "No dependencies",
+      "text": "The crate uses only the Rust standard library."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Pick",
+      "text": "Choose a problem module in the source folder."
+    },
+    {
+      "title": "Run",
+      "text": "Call the function with a list of numbers."
+    },
+    {
+      "title": "Check",
+      "text": "Unit tests check the result."
+    }
+  ],
+  "stack": ["Rust"],
+  "limits": [
+    "The sudoku check returns true for invalid boards, and it misses repeated digits in rows.",
+    "Two sum needs sorted input and prints debug output.",
+    "The container function panics on an empty list."
+  ]
+}

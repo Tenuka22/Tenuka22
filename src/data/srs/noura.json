@@ -1,0 +1,135 @@
+{
+  "slug": "noura",
+  "title": "Handmade Crochet Store",
+  "summary": "Online shop for handmade crochet bags and accessories, with PayHere checkout, stock tracking and an admin area.",
+  "area": "commerce",
+  "private": true,
+  "repo": null,
+  "live": null,
+  "started": "2026-04",
+  "updated": "2026-05",
+  "commits": 91,
+  "problem": "A small handmade brand needs an online store with its own stock, discounts and local card payments, instead of relying only on marketplaces.",
+  "contribution": "I built this store in 91 commits from April to May 2026, covering the shop, checkout, PayHere payments and the admin stock tools.",
+  "users": [
+    {
+      "id": "shopper",
+      "name": "Shopper",
+      "goal": "Find a handmade piece, add it to the cart and pay"
+    },
+    {
+      "id": "owner",
+      "name": "Store owner",
+      "goal": "Manage products, stock, discounts and orders"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Product catalogue",
+      "text": "Shoppers browse products and collections in the store.",
+      "how": "Product and collection routes serve the catalogue to the storefront.",
+      "users": ["shopper"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Cart and checkout",
+      "text": "Shoppers add items to a cart and check out.",
+      "how": "The cart and checkout routes build the order from the cart before payment.",
+      "users": ["shopper"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "PayHere card payments",
+      "text": "Checkout sends the shopper to PayHere with a signed payment request.",
+      "how": "The server prepares each PayHere checkout and verifies the payment notice before the order changes.",
+      "users": ["shopper"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Stock tracking",
+      "text": "The owner tracks stock levels and changes them as orders come in.",
+      "how": "Stock routes and a stock helper keep counts for each product.",
+      "users": ["owner"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Discounts",
+      "text": "The owner creates discounts that apply at checkout.",
+      "how": "A discount router manages the discount records that checkout reads.",
+      "users": ["owner", "shopper"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Shoe size prediction",
+      "text": "The store predicts a UK shoe size from a foot length in centimetres.",
+      "how": "A size table maps the foot length to the first size whose maximum length fits, for adult and child sizes.",
+      "users": ["shopper"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Product recommendations",
+      "text": "The store suggests related products to shoppers.",
+      "how": "Product embeddings feed a recommendation helper that ranks similar products.",
+      "users": ["shopper"],
+      "status": "partial",
+      "source": null
+    },
+    {
+      "title": "Storefront AI chat",
+      "text": "Shoppers can chat with an AI assistant on the store.",
+      "how": "A chat endpoint in the web app serves the assistant.",
+      "users": ["shopper"],
+      "status": "partial",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Money format",
+      "text": "Amounts use one fixed two-decimal format everywhere they are sent to the payment provider."
+    },
+    {
+      "title": "Shared API package",
+      "text": "The web app and server share one API package in a monorepo, so types stay in one place."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Browse",
+      "text": "The shopper browses collections and product pages."
+    },
+    {
+      "title": "Add to cart",
+      "text": "The shopper adds items to the cart."
+    },
+    {
+      "title": "Check out",
+      "text": "The shopper checks out, with any discount applied."
+    },
+    {
+      "title": "Pay",
+      "text": "The shopper is sent to PayHere to pay."
+    },
+    {
+      "title": "Manage stock",
+      "text": "The owner updates stock and reviews orders in the admin area."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "TanStack Start",
+    "Hono",
+    "oRPC",
+    "Drizzle ORM",
+    "SQLite on Cloudflare D1",
+    "Clerk",
+    "Turborepo"
+  ],
+  "limits": ["Chat and recommendations have not been tested end to end."]
+}

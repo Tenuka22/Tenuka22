@@ -2,7 +2,7 @@
 
 Personal portfolio site for **Tenuka Omaljith** — website developer, systems engineer, backend architect.
 
-Stack: TanStack Start (React 19, SSR, file-based routing) on Vite, Tailwind v4, Motion, Lenis. Deployed to Vercel via Nitro.
+Stack: TanStack Start (React 19, file-based routing) on Vite, Tailwind v4. Every page is prerendered to static HTML at build time and served from Vercel's CDN.
 
 ---
 
@@ -41,15 +41,18 @@ public/
   apple-touch-icon.png
   og-image.png        1200x630 social card
   manifest.json
-  projects/*.webp     1280x512 screenshots, one per project
+  projects/*.webp     screenshots, plus a 640px-wide `-640.webp` copy of each
 scripts/
   lib/chrome.ts       Chrome resolution + launch, shared by both scripts
+  lib/srs-index-plugin.ts  builds and validates the project index
   capture-project-screenshots.ts
   generate-brand-assets.ts
 src/
-  data/projects.ts    project case-study content
-  components/         site-nav, navigation-footer, motion/, sections/
-  routes/             __root.tsx (head/manifest), index.tsx
+  data/srs/*.json     one spec per project (the source of truth)
+  data/srs.ts         spec types and loader
+  data/projects.ts    live sites: screenshot, link and story
+  components/         header, live sites, project index, spec widgets
+  routes/             __root.tsx, index.tsx, work.$slug.tsx (spec page)
   styles.css          design tokens, light + dark
 ```
 
@@ -57,21 +60,13 @@ src/
 
 ## Two things worth knowing before you change anything
 
-### 1. Project content lives in one file
+### 1. Each project is one spec file
 
-`src/data/projects.ts` is the only place project content is defined. Each entry carries its own `url`, `image`, requirements list and build notes, and drives both the card and the slide-out drawer.
+`src/data/srs/<slug>.json` drives the project's page at `/work/<slug>` and its row in the index. Add a file and both appear; the shape is `Srs` in `src/data/srs.ts`.
 
-To add a project: add an entry, then run `bun run screenshots <slug>` to capture its card image. The card links `url` directly, so the new project must be live before you screenshot it.
+Specs are public even when the code is not. For a private repo set `private: true` and leave `repo` and every `source` null: the build fails otherwise. Keep security details, personal data and internal addresses out of the text.
 
-Entries added this session:
-
-- `aloysiusadmissions` — Grade 1 admissions portal, `admissions.aloysiuscollege.lk`
-- `aloysiusmgmt` - internal staff/parent platform (attendance, exams, timetables, fees), `mgmt.aloysiuscollege.lk`
-- `samarsol` - handcrafted South Asian fashion storefront, `samar-sol.club` (homepage screenshot)
-- `bytequest` — inter-school coding programme site, `bytequest.aloysiuscollege.lk`
-- `lithon` — statically-typed Python-syntax language compiler, `project-lithon.github.io`
-
-The three Aloysius entries are deliberately adjacent in the array — `aloysiuscollege` frames the umbrella programme, `aloysiusmgmt` and `aloysiusadmissions` are the two public-facing surfaces built out of it. `stephanstyremart` now sits last in the array; the order is the display order.
+A live site also gets an entry in `src/data/projects.ts` with the same slug, then `bun run screenshots <slug>`. The array order is the display order.
 
 ### 2. Brand assets are generated, not hand-drawn
 
@@ -93,17 +88,10 @@ If you change `TRACE_SIZE`, `SIMPLIFY_TOLERANCE` or `THRESHOLD` at the top of th
 
 ### Colour
 
-The mark is white-on-near-black (`#0b0b0d` tile, `#f4f4f5` stroke), so the favicon holds up on both light and dark browser chrome. The site theme independently follows `prefers-color-scheme` with a manual override.
+The mark is white-on-near-black (`#0b0b0d` tile, `#f4f4f5` stroke), so the favicon holds up on both light and dark browser chrome. The site theme follows `prefers-color-scheme` with a manual override. Yellow (`--marker`) has one job inside a page: it shows what is selected.
 
 ---
 
-## Current state
+## Known issues
 
-Verified: `bun run typecheck` passes, `bun run check` reports no errors in any file touched this session. Nav renders correctly in both themes.
-
-Outstanding, not started:
-
-- Pre-existing lint errors unrelated to this work: `no-giant-component` on `ShapeGrid` (`src/components/motion/shape-grid.tsx`), and `no-permanent-will-change` warnings in `animated-badge.tsx` and `expandable-tabs.tsx`.
-- No tests cover the project card or drawer.
-- `src/logo.svg` is still the unused TanStack starter logo, left in place deliberately — deleting it is a separate call.
-- `SITE_URL` in `src/routes/__root.tsx` is a placeholder. Canonical and Open Graph URLs will point somewhere wrong until the real domain is set.
+- There are no automated tests.

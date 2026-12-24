@@ -1,0 +1,85 @@
+{
+  "slug": "zupeload",
+  "title": "Zupeload",
+  "summary": "An early Rust service that stores people with face embedding vectors, for face recognition work. Still a prototype.",
+  "area": "ai",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/Zupeload",
+  "live": null,
+  "started": "2026-02",
+  "updated": "2026-02",
+  "commits": 7,
+  "problem": "A face recognition system needs a place to keep each person's identity and their face vectors, so new photos can be matched against them.",
+  "contribution": "I wrote the early server skeleton, the person model and the redb store, the config and logger modules, and the ONNX model setup. Face detection is not in the current version.",
+  "users": [
+    {
+      "id": "developer",
+      "name": "Developer",
+      "goal": "Store people and their face vectors in a local database"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Store a person with face vectors",
+      "text": "Save each person's id and a list of face embedding vectors.",
+      "how": "The Person type holds a UUID and a list of f32 vectors. PersonStore writes it to a redb table as JSON.",
+      "users": ["developer"],
+      "status": "partial",
+      "source": "server/src/infrastructure/database.rs"
+    },
+    {
+      "title": "Define the person data model",
+      "text": "Keep the person record as one typed structure that the store and services share.",
+      "how": "domain/models.rs defines Person with an id and its embedding vectors.",
+      "users": ["developer"],
+      "status": "built",
+      "source": "server/src/domain/models.rs"
+    },
+    {
+      "title": "Log server activity",
+      "text": "Record what the server does with structured log output.",
+      "how": "core/logger.rs sets up logging with the tracing crate.",
+      "users": ["developer"],
+      "status": "partial",
+      "source": "server/src/core/logger.rs"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Data saved as JSON",
+      "text": "Person records are stored as JSON text, so the saved file is readable without the server."
+    },
+    {
+      "title": "Single embedded database",
+      "text": "The store uses redb, an embedded database, so no separate database server is needed."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Build a person record",
+      "text": "A person has an id and a list of face vectors."
+    },
+    {
+      "title": "Save to the store",
+      "text": "PersonStore writes the record to the redb table as JSON."
+    },
+    {
+      "title": "Read it back",
+      "text": "The record can be loaded from the same table later."
+    }
+  ],
+  "stack": [
+    "Rust",
+    "redb",
+    "ONNX Runtime (ort)",
+    "ndarray",
+    "image",
+    "tracing",
+    "rust-faces"
+  ],
+  "limits": [
+    "Face detection and embedding code from the early commits is not in the current tree.",
+    "The ArcFace model file is not in the repo at this point.",
+    "The runner binary only prints a greeting."
+  ]
+}

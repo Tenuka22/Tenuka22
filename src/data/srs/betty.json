@@ -1,0 +1,98 @@
+{
+  "slug": "betty",
+  "title": "Betty URL Shortener",
+  "summary": "A small URL shortener on Cloudflare Workers. Paste a long link and get a short one that redirects to it.",
+  "area": "tools",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/betty",
+  "live": null,
+  "started": "2025-12",
+  "updated": "2025-12",
+  "commits": 1,
+  "problem": "Long links are hard to share and remember. Betty turns a long URL into a short code that sends visitors to the full address.",
+  "contribution": "I built the whole project in one commit: the create and redirect endpoints, the database table and the API setup.",
+  "users": [
+    {
+      "id": "sender",
+      "name": "Link sender",
+      "goal": "Turn a long URL into a short link."
+    },
+    {
+      "id": "visitor",
+      "name": "Visitor",
+      "goal": "Open a short link and reach the full URL."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Create a short link",
+      "text": "The system must accept a full URL and return a short code for it.",
+      "how": "A POST endpoint takes the full URL as a query parameter, saves a row, and returns a short code made from the row ID in base64.",
+      "users": ["sender"],
+      "status": "built",
+      "source": "src/endpoints/urlCreate.ts"
+    },
+    {
+      "title": "Redirect a short link",
+      "text": "Opening a short code must send the visitor to the saved full URL.",
+      "how": "A GET endpoint decodes the short code to the row ID, finds the row and returns a 308 redirect. Unknown codes return 404.",
+      "users": ["visitor"],
+      "status": "built",
+      "source": "src/endpoints/urlReroute.ts"
+    },
+    {
+      "title": "Keep links in a database",
+      "text": "Saved links must stay available between requests.",
+      "how": "Each link is a row in a D1 (SQLite) table with the full URL, a short ID and a creation time. The schema file seeds sample rows.",
+      "users": ["sender", "visitor"],
+      "status": "built",
+      "source": "schemas.sql"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Typed endpoints",
+      "text": "Request and response shapes are typed in TypeScript and checked by the API layer."
+    },
+    {
+      "title": "Edge deployment",
+      "text": "The app runs as a Cloudflare Worker, so it serves requests close to the visitor."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Shorten",
+      "text": "A sender posts a full URL to the create endpoint."
+    },
+    {
+      "title": "Store",
+      "text": "The handler inserts a row in the database table."
+    },
+    {
+      "title": "Encode",
+      "text": "The row ID is turned into a short base64 code and returned."
+    },
+    {
+      "title": "Visit",
+      "text": "A visitor opens the short code."
+    },
+    {
+      "title": "Redirect",
+      "text": "The handler finds the row and answers with a 308 redirect."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "Cloudflare Workers",
+    "Hono",
+    "chanfana",
+    "Zod",
+    "Cloudflare D1",
+    "Wrangler"
+  ],
+  "limits": [
+    "The same URL can be saved more than once, because there is no duplicate check.",
+    "The new ID is the last row ID plus one, so two creates at the same moment can get the same ID.",
+    "The repo has no test files."
+  ]
+}

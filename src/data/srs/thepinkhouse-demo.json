@@ -1,0 +1,110 @@
+{
+  "slug": "thepinkhouse-demo",
+  "title": "Pink Auto Shop (demo)",
+  "summary": "Demo landing page for a car detailing shop, with a hero interaction, a service list and branch contacts.",
+  "area": "web",
+  "private": true,
+  "repo": null,
+  "live": "https://thepinkhouse-demo.vercel.app",
+  "started": "2026-11",
+  "updated": "2026-11",
+  "commits": 2,
+  "problem": "A detailing shop needs a landing page that shows its services, results and branches, with a demo of the look before the real site exists.",
+  "contribution": "I built the landing page sections and the hero interaction.",
+  "users": [
+    {
+      "id": "visitor",
+      "name": "Visitor",
+      "goal": "See the services and the results, then visit or call"
+    },
+    {
+      "id": "owner",
+      "name": "Shop owner",
+      "goal": "Update the copy and the services without rewriting the page"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Hero car interaction",
+      "text": "A visitor must be able to drag across a car and apply a chosen cleaning effect.",
+      "how": "The hero shows a side-view car, and dragging across it applies the chosen effect as the dust clears.",
+      "users": ["visitor"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Service list with preview",
+      "text": "A visitor must see the six services, each with a short preview.",
+      "how": "Six numbered rows show a preview that follows the cursor on desktop and expands on touch.",
+      "users": ["visitor"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Before and after comparison",
+      "text": "A visitor must be able to compare dull and glossy results.",
+      "how": "A pinned wipe and a five-tab slider show the before and after views.",
+      "users": ["visitor"],
+      "status": "partial",
+      "source": null
+    },
+    {
+      "title": "Branch and contact links",
+      "text": "A visitor must find both branches with phone, map and WhatsApp links.",
+      "how": "The locations section lists the head office and the second branch with direct links.",
+      "users": ["visitor"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Copy kept in one data file",
+      "text": "The owner must be able to change the service and process copy in one place.",
+      "how": "The process steps and service text are read from a single site data file.",
+      "users": ["owner"],
+      "status": "built",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Short preloader",
+      "text": "The preloader can be skipped and runs for under 2.5 seconds."
+    },
+    {
+      "title": "Touch and pointer support",
+      "text": "The service list works with a cursor on desktop and with taps on touch screens."
+    },
+    {
+      "title": "Brand facts only",
+      "text": "The page uses only the figures and facts the client gave, with no invented reviews."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Preloader",
+      "text": "The visitor sees a short preloader, which can be skipped."
+    },
+    {
+      "title": "Try the hero",
+      "text": "The visitor drags across the car to apply a cleaning effect."
+    },
+    {
+      "title": "Compare services",
+      "text": "The visitor reads the services and the before and after results."
+    },
+    {
+      "title": "Find a branch",
+      "text": "The visitor opens a branch on the map."
+    },
+    {
+      "title": "Get in touch",
+      "text": "The visitor calls, messages or visits."
+    }
+  ],
+  "stack": ["TypeScript", "TanStack Start", "Tailwind CSS", "Nitro", "Bun"],
+  "limits": [
+    "The before and after photos are placeholders. No real photo pairs were found.",
+    "Service rows link to the contact section, because no service pages exist yet.",
+    "The process copy is generic and still needs client review."
+  ]
+}

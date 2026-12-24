@@ -1,0 +1,142 @@
+{
+  "slug": "stephanstyremart",
+  "title": "Stephan's Tyre Mart",
+  "summary": "Online tyre and spare-parts shop in Sri Lanka, with search, stock holds, card checkout and a staff admin.",
+  "area": "commerce",
+  "private": true,
+  "repo": null,
+  "live": "https://stephanstyremart.com/",
+  "started": "2026-07",
+  "updated": "2026-08",
+  "commits": 150,
+  "problem": "A tyre shop needs to sell tyres and spare parts online. Stock, orders and customer reviews must stay in step with what is in the shop.",
+  "contribution": "I built the storefront, cart and checkout, stock holds, customer reviews, the review import script and the admin tools.",
+  "users": [
+    {
+      "id": "buyer",
+      "name": "Buyer",
+      "goal": "Find the right tyre or part and get it delivered"
+    },
+    {
+      "id": "staff",
+      "name": "Shop staff",
+      "goal": "Keep stock, offers and orders right"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Tyre and spare part catalogue",
+      "text": "The shop must list tyres and spare parts that are on sale and in stock.",
+      "how": "Listings come from active variant offers, and the catalogue reads the available stock for each one.",
+      "users": ["buyer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Search across tyres and parts",
+      "text": "A buyer must be able to search tyres, spare parts and terms in one box.",
+      "how": "A search index covers active tyre offers, spare parts and search terms, and ranks the matches.",
+      "users": ["buyer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Cart with a live stock check",
+      "text": "The cart must refuse items that are no longer on sale or do not have enough units.",
+      "how": "The cart checks that each offer is active and has enough units before it accepts the quantity.",
+      "users": ["buyer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Stock held during checkout",
+      "text": "Stock must be held while a shopper pays, and returned if the hold lapses.",
+      "how": "Each hold lasts 15 minutes. Released holds return their units to stock.",
+      "users": ["buyer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Card payment and order result pages",
+      "text": "A buyer must pay by card, then see a confirmation or a cancelled page.",
+      "how": "Checkout starts a payment with a gateway and sends the buyer to a confirmation or cancelled page.",
+      "users": ["buyer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Reviews after delivery",
+      "text": "A buyer must review an item only after the order is delivered.",
+      "how": "The review step is open only for delivered orders. Staff approve or reject each review.",
+      "users": ["buyer", "staff"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Public review feed",
+      "text": "The storefront must show reviews that came from public review pages.",
+      "how": "A separate script collects reviews, and the storefront shows a preview of them.",
+      "users": ["buyer"],
+      "status": "partial",
+      "source": null
+    },
+    {
+      "title": "Staff stock, offers and orders",
+      "text": "Staff must manage offers, spare parts, stock movements, discounts and orders in one admin.",
+      "how": "The admin has pages for offers, spare parts, stock movements, discounts and orders.",
+      "users": ["staff"],
+      "status": "built",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Stock never goes below zero",
+      "text": "Stock is reduced with a conditional update, so an offer cannot sell more units than it has."
+    },
+    {
+      "title": "Review upload limits",
+      "text": "Review photos must be JPG, PNG or WebP files up to 8 MB."
+    },
+    {
+      "title": "Clear review rules",
+      "text": "Only delivered orders can be reviewed, and each item can have one review."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Search",
+      "text": "The buyer finds a tyre or a spare part."
+    },
+    {
+      "title": "Cart",
+      "text": "The buyer adds the item after a stock check."
+    },
+    {
+      "title": "Checkout",
+      "text": "The buyer applies a discount code and pays by card."
+    },
+    {
+      "title": "Deliver",
+      "text": "Staff move the order through its stages to delivered."
+    },
+    {
+      "title": "Review",
+      "text": "The buyer reviews the item after delivery."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "Python",
+    "TanStack Start",
+    "Hono",
+    "oRPC",
+    "Drizzle ORM",
+    "Cloudflare D1",
+    "Tailwind CSS"
+  ],
+  "limits": [
+    "The public review feed is pulled by a script that runs by hand, not on a schedule.",
+    "Card is the only payment method."
+  ]
+}

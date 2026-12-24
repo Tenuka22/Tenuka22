@@ -1,7 +1,8 @@
 #!/usr/bin/env bun
 /**
- * Captures a 1280x512 (5:2) WebP screenshot of each project's live page and
- * writes it to `public/projects/<slug>.webp`.
+ * Captures a 1280x512 (5:2) WebP screenshot of each project's live page, plus a
+ * 640px-wide copy for small slots, and writes them to
+ * `public/projects/<slug>.webp` and `public/projects/<slug>-640.webp`.
  *
  * Adding a new site is just adding an entry to `PROJECTS` in
  * `src/data/projects.ts` (slug, url, image path) and re-running this script.
@@ -101,19 +102,27 @@ const captureProject = async (
       const deadline = Date.now() + WAIT_FOR_TEXT_TIMEOUT_MS;
       let found = false;
       while (Date.now() < deadline) {
+        // oxlint-disable-next-line no-await-in-loop -- polling on purpose
         found = await page.evaluate((needle) => {
           const wanted = needle.toLowerCase();
-          return [...document.querySelectorAll("h1, h2, h3")].some((heading) => {
-            const rect = heading.getBoundingClientRect();
-            const onScreen =
-              rect.right > 0 &&
-              rect.left < window.innerWidth &&
-              rect.top < window.innerHeight &&
-              rect.bottom > 0;
-            return onScreen && (heading.textContent ?? "").toLowerCase().includes(wanted);
-          });
+          return [...document.querySelectorAll("h1, h2, h3")].some(
+            (heading) => {
+              const rect = heading.getBoundingClientRect();
+              const onScreen =
+                rect.right > 0 &&
+                rect.left < window.innerWidth &&
+                rect.top < window.innerHeight &&
+                rect.bottom > 0;
+              return (
+                onScreen &&
+                (heading.textContent ?? "").toLowerCase().includes(wanted)
+              );
+            }
+          );
         }, project.captureWhenText);
-        if (found) break;
+        if (found) {
+          break;
+        }
         // oxlint-disable-next-line no-await-in-loop -- polling on purpose
         await delay(500);
       }
@@ -127,6 +136,11 @@ const captureProject = async (
     const outPath = path.join(OUTPUT_DIR, `${project.slug}.webp`);
     await writeFile(outPath, buffer);
     console.log(`✓ ${project.slug} -> ${outPath} (${buffer.length} bytes)`);
+    await page.setViewport({ ...VIEWPORT, deviceScaleFactor: 0.5 });
+    await writeFile(
+      path.join(OUTPUT_DIR, `${project.slug}-640.webp`),
+      await page.screenshot({ type: "webp", quality: 80 })
+    );
   } finally {
     await page.close();
   }

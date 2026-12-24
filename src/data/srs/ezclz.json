@@ -1,0 +1,148 @@
+{
+  "slug": "ezclz",
+  "title": "ezclz",
+  "summary": "A class and tuition centre app for students, fees, attendance and staff, with web, desktop and offline mobile apps.",
+  "area": "education",
+  "private": true,
+  "repo": null,
+  "live": null,
+  "started": "2026-12",
+  "updated": "2026-12",
+  "commits": 154,
+  "problem": "Tuition centres track students, classes, fees and attendance on paper and in spreadsheets. Staff need one record that also works offline.",
+  "contribution": "I built this project in 154 commits between 22 and 23 December 2026: the server, the web, desktop and mobile apps, the sync engine and the fee rules.",
+  "users": [
+    {
+      "id": "owner",
+      "name": "Centre owner",
+      "goal": "Run classes, fees and staff from one place."
+    },
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "goal": "Mark attendance and record marks, even when offline."
+    },
+    {
+      "id": "parent",
+      "name": "Parent",
+      "goal": "See a child's attendance and fee status in the portal."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Students, guardians and classes",
+      "text": "The system keeps students, their guardians, classes and enrolments in one record.",
+      "how": "Students and guardians are stored with a duplicate check on entry. Classes hold enrolments and can roll over to a new term.",
+      "users": ["owner", "teacher"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Timetable and attendance",
+      "text": "Teachers see the weekly timetable and mark attendance for each session.",
+      "how": "Timetable patterns, extra sessions and cancelled or postponed sessions feed the attendance roster. Markers can see each student's fee status.",
+      "users": ["teacher"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Fees with rule versions",
+      "text": "The owner sets fee rules that change by date, and every charge and payment is recorded.",
+      "how": "A rule change creates a new version with a future effective date. Ledger entries use whole cents and store the rule version they used. Reversals are new entries.",
+      "users": ["owner"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Numbered receipts",
+      "text": "Payments print numbered receipts, and reprints are marked as copies.",
+      "how": "Receipt numbers run per centre. A reprint carries a COPY mark, and the receipt layout is shared by the server and the clients.",
+      "users": ["owner"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Offline mobile app",
+      "text": "Teachers can use the mobile app offline. Changes sync when a connection returns.",
+      "how": "The native app keeps a local store. A sync engine sends queued changes to the server, and the sync package has its own tests.",
+      "users": ["teacher"],
+      "status": "partial",
+      "source": null
+    },
+    {
+      "title": "Parent and student portal",
+      "text": "Parents see their child's record through a separate portal.",
+      "how": "A portal module shows read views to linked guardians. The admin side controls portal access.",
+      "users": ["parent"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Notifications to parents",
+      "text": "Staff can send messages to parents by email, with SMS and push adapters.",
+      "how": "Queued notifications go out through a mailer and an SMS gateway adapter. Push token registration exists, but push delivery is unproven.",
+      "users": ["owner"],
+      "status": "partial",
+      "source": null
+    },
+    {
+      "title": "Tasks, stock and documents",
+      "text": "Staff track tasks, stock and centre documents.",
+      "how": "Task, inventory and document modules hold open tasks, stock counts and uploaded files.",
+      "users": ["owner", "teacher"],
+      "status": "built",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Automated tests",
+      "text": "The server, sync engine, database, operations and native packages have automated tests."
+    },
+    {
+      "title": "Money as whole cents",
+      "text": "Money is kept in integer cents, and ledger, audit and rule version rows cannot be edited or deleted."
+    },
+    {
+      "title": "Shared typed contract",
+      "text": "Clients and the server share one typed contract, so an endpoint change breaks the build of every client that uses it."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Set up",
+      "text": "The owner creates the centre and its first owner account."
+    },
+    {
+      "title": "Enrol",
+      "text": "Students, guardians and classes are added and linked."
+    },
+    {
+      "title": "Teach",
+      "text": "Teachers see the timetable and mark attendance online or offline."
+    },
+    {
+      "title": "Charge and pay",
+      "text": "Fees come from rule versions. Payments post to the ledger and print a receipt."
+    },
+    {
+      "title": "Report",
+      "text": "Owners read summaries, and parents see their child's record in the portal."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "Effect",
+    "Cloudflare Workers",
+    "Cloudflare D1",
+    "Better Auth",
+    "TanStack Start",
+    "Tauri",
+    "Expo"
+  ],
+  "limits": [
+    "Draft v0.1. Not yet verified on a real phone, on live Cloudflare, or in app store builds.",
+    "The local test setup uses SQLite in place of the production database, so production database behaviour is not verified.",
+    "Push notification delivery is not verified."
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "slug": "dcsp-letters",
+  "title": "DCSP Letter Management",
+  "summary": "Bilingual Sinhala and English system that registers letters for a government planning office and tracks each one to closure.",
+  "area": "web",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/dcsp-letter-management",
+  "live": null,
+  "started": "2026-07",
+  "updated": "2026-07",
+  "commits": 3,
+  "problem": "A Deputy Chief Secretary office needs to register incoming letters, route them to the right officer and track the action taken, in both Sinhala and English.",
+  "contribution": "Most of the app was written by another contributor on this fork. My 3 commits, all on 2026-07-21, add the GitHub Actions deploy pipeline with pull request previews, move the Cloudflare infrastructure to Alchemy's state store, and align package versions with an env template.",
+  "users": [
+    {
+      "id": "staff",
+      "name": "DCS staff",
+      "goal": "Register an incoming letter and send it to the right subject officer."
+    },
+    {
+      "id": "subject-officer",
+      "name": "Subject officer",
+      "goal": "Review a letter and pass it on for action."
+    },
+    {
+      "id": "relevant-officer",
+      "name": "Relevant officer",
+      "goal": "Record the action taken on a letter from an emailed link."
+    },
+    {
+      "id": "admin-officer",
+      "name": "Administrative officer",
+      "goal": "Track letters across divisions from a dashboard."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Register a letter for a division",
+      "text": "Staff create a letter record for a chosen division.",
+      "how": "The new-letter form sends the division and letter details to the API, which saves the record.",
+      "users": ["staff"],
+      "status": "built",
+      "source": "apps/web/src/routes/letters/new.tsx"
+    },
+    {
+      "title": "Issue a reference number",
+      "text": "Each letter gets a reference number in the DCSP format.",
+      "how": "A database counter issues the number and formats it as DCSP, division and number. The code's counter scope differs from the app flow doc.",
+      "users": ["staff"],
+      "status": "built",
+      "source": "packages/api/src/lib/letter-number.ts"
+    },
+    {
+      "title": "Track letter status",
+      "text": "Each letter moves through a fixed set of statuses from pending review to closed.",
+      "how": "A status module defines the eight statuses used across the app.",
+      "users": ["staff", "subject-officer", "relevant-officer"],
+      "status": "built",
+      "source": "packages/domain/src/letter-status.ts"
+    },
+    {
+      "title": "Pass a letter to a subject officer",
+      "text": "Letters are sent to a subject officer and passed on from there.",
+      "how": "The letters router handles the send and forward steps between the statuses.",
+      "users": ["subject-officer"],
+      "status": "built",
+      "source": "packages/api/src/routers/letters.ts"
+    },
+    {
+      "title": "Act on a letter from an email link",
+      "text": "A relevant officer opens a per-letter link from an email and records the action.",
+      "how": "The letter-links router issues and checks the per-letter links.",
+      "users": ["relevant-officer"],
+      "status": "built",
+      "source": "packages/api/src/routers/letter-links.ts"
+    },
+    {
+      "title": "Dashboard by status",
+      "text": "Officers see their letters grouped by status.",
+      "how": "The dashboard router returns counts and lists for the signed-in officer.",
+      "users": ["subject-officer", "admin-officer"],
+      "status": "built",
+      "source": "packages/api/src/routers/dashboard.ts"
+    },
+    {
+      "title": "Manage officers",
+      "text": "Officers and their subject assignments are kept in the system.",
+      "how": "The officers router lists and updates officer records and their subject links.",
+      "users": ["admin-officer"],
+      "status": "partial",
+      "source": "packages/api/src/routers/officers.ts"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Bilingual",
+      "text": "Interface and letter text are in Sinhala and English, as the app flow doc describes."
+    },
+    {
+      "title": "Preview deploys",
+      "text": "Pull requests get preview deploys through GitHub Actions."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Register",
+      "text": "Staff record a letter for a division and get a reference number."
+    },
+    {
+      "title": "Send",
+      "text": "The letter goes to a subject officer."
+    },
+    {
+      "title": "Forward",
+      "text": "The subject officer passes it to the relevant officer."
+    },
+    {
+      "title": "Act",
+      "text": "The relevant officer records the action from an emailed link."
+    },
+    {
+      "title": "Close",
+      "text": "The letter is closed once the action is recorded."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "React",
+    "TanStack Router",
+    "Vite",
+    "Hono",
+    "oRPC",
+    "Drizzle ORM",
+    "Cloudflare D1",
+    "Better Auth",
+    "GitHub Actions"
+  ],
+  "limits": [
+    "Reference numbering differs between the code and APP_FLOW.md: the code uses one global counter, while the doc describes a counter per division.",
+    "This is a fork of a team project. The spec describes the shared app.",
+    "Email delivery depends on the email provider set for each deployment."
+  ]
+}

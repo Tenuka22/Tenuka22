@@ -1,0 +1,158 @@
+{
+  "slug": "bytequest",
+  "title": "BYTE QUEST",
+  "summary": "A team challenge site for schools: team and volunteer registration, rules, partners and an admin review console.",
+  "area": "education",
+  "private": false,
+  "repo": "https://github.com/avishkamadushan4338/byte-quest",
+  "live": "https://bytequest.aloysiuscollege.lk/",
+  "started": "2026-09",
+  "updated": "2026-11",
+  "commits": 75,
+  "problem": "Schools need to register teams for a challenge, and volunteers need to apply. The organisers need one place to review both.",
+  "contribution": "I built the team registration flow, the rules preview in English and Sinhala, team naming, the volunteer page closure, the partner wall and extra SEO pages. The co-owner built the mentors page, the sitemap and SEO base, the Docker build and the responsive header and hero.",
+  "users": [
+    {
+      "id": "team",
+      "name": "Team lead",
+      "goal": "Register a school team of 3 to 5 members"
+    },
+    {
+      "id": "volunteer",
+      "name": "Volunteer",
+      "goal": "Apply to volunteer with a photo and details"
+    },
+    {
+      "id": "partner",
+      "name": "Partner",
+      "goal": "Learn about the challenge and send an enquiry"
+    },
+    {
+      "id": "admin",
+      "name": "Administrator",
+      "goal": "Review team and volunteer submissions"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Team registration wizard",
+      "text": "A team lead registers a school team in steps, from school to review.",
+      "how": "The wizard moves through school, division, teacher, students and a review step. Drafts can be edited before submission.",
+      "users": ["team"],
+      "status": "built",
+      "source": "apps/web/src/components/register/wizard.tsx"
+    },
+    {
+      "title": "Team size rule",
+      "text": "A team has between 3 and 5 students.",
+      "how": "The team step sets the minimum and maximum size and shows a hint for the chosen division.",
+      "users": ["team"],
+      "status": "built",
+      "source": "apps/web/src/components/register/step-team.tsx"
+    },
+    {
+      "title": "Team name from school and division",
+      "text": "The team name is built from the school and the division.",
+      "how": "The teams feature sets the name from the chosen school and division.",
+      "users": ["team", "admin"],
+      "status": "built",
+      "source": "packages/api/src/features/teams/router.ts"
+    },
+    {
+      "title": "Rules preview in two languages",
+      "text": "The challenge rules can be read as a PDF in English or Sinhala.",
+      "how": "A PDF viewer shows the rules in the chosen language before the team registers.",
+      "users": ["team"],
+      "status": "built",
+      "source": "apps/web/src/components/register/rules-preview.tsx"
+    },
+    {
+      "title": "Volunteer application",
+      "text": "A volunteer applies with details and a photo.",
+      "how": "The volunteer form sends the details to the volunteers feature. The request body limit was raised for photo uploads.",
+      "users": ["volunteer"],
+      "status": "built",
+      "source": "packages/api/src/features/volunteers/router.ts"
+    },
+    {
+      "title": "Volunteer closure notice",
+      "text": "When volunteer applications are closed, the page shows a closed notice instead of the form.",
+      "how": "A separate closed view replaces the application form on the volunteers page.",
+      "users": ["volunteer"],
+      "status": "built",
+      "source": "apps/web/src/components/volunteers/volunteers-closed.tsx"
+    },
+    {
+      "title": "Partner wall and enquiry",
+      "text": "Partners see a wall of supporters and can send an enquiry.",
+      "how": "The partners page shows a wall of partner logos and a form for enquiries.",
+      "users": ["partner"],
+      "status": "built",
+      "source": "apps/web/src/components/partners/partner-wall.tsx"
+    },
+    {
+      "title": "Admin review of submissions",
+      "text": "Admins review team and volunteer submissions and record a decision.",
+      "how": "The admin console lists submissions and opens a review dialog for each one.",
+      "users": ["admin"],
+      "status": "built",
+      "source": "apps/web/src/components/admin/review-dialog.tsx"
+    },
+    {
+      "title": "Sitemap and llms.txt",
+      "text": "Search engines and AI tools can read the site's pages from a sitemap and an llms.txt file.",
+      "how": "Routes build the sitemap and the llms.txt file for the public pages.",
+      "users": ["partner"],
+      "status": "built",
+      "source": "apps/web/src/routes/sitemap[.]xml.ts"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Rate-limited requests",
+      "text": "The app has a rate limit module for public requests."
+    },
+    {
+      "title": "Two-language rules",
+      "text": "The rules are shown in English and Sinhala."
+    },
+    {
+      "title": "Image format",
+      "text": "Site images are converted to WebP to keep pages light."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Team lead starts",
+      "text": "The team lead chooses a school and a division."
+    },
+    {
+      "title": "Members added",
+      "text": "The lead adds 3 to 5 students and a teacher."
+    },
+    {
+      "title": "Rules read",
+      "text": "The team reads the rules in English or Sinhala."
+    },
+    {
+      "title": "Team submitted",
+      "text": "The registration is submitted for review."
+    },
+    {
+      "title": "Admin reviews",
+      "text": "An admin reviews the submission in the console."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "React",
+    "Drizzle ORM",
+    "SQLite",
+    "pdf.js",
+    "Docker",
+    "GitHub Actions"
+  ],
+  "limits": [
+    "Partner and mentor content lives in code files, so a content change needs a code update."
+  ]
+}

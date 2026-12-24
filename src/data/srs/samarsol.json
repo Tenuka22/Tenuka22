@@ -1,0 +1,142 @@
+{
+  "slug": "samarsol",
+  "title": "samar.sol",
+  "summary": "Online fashion shop for South Asian clothing in Sri Lanka, with a size finder, order requests and staff tools.",
+  "area": "commerce",
+  "private": true,
+  "repo": null,
+  "live": "https://samar-sol.club/",
+  "started": "2026-06",
+  "updated": "2026-12",
+  "commits": 73,
+  "problem": "A fashion brand wants shoppers to find the right size and send an order request without a full card checkout.",
+  "contribution": "I built the shop pages, size finder, order request flow, wishlist and staff tools.",
+  "users": [
+    {
+      "id": "buyer",
+      "name": "Shopper",
+      "goal": "Find a piece in the right size and send an order request"
+    },
+    {
+      "id": "staff",
+      "name": "Store staff",
+      "goal": "Review order requests and keep products and stock right"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Shop by colour, fabric and budget",
+      "text": "A shopper must be able to browse the catalogue by colour, fabric, mood and budget.",
+      "how": "The shop and collection pages list products with these filters.",
+      "users": ["buyer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Size finder from measurements",
+      "text": "A shopper must enter body measurements and get a recommended size.",
+      "how": "The size finder compares the measurements with garment charts and returns a size.",
+      "users": ["buyer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Prices in Sri Lankan rupees",
+      "text": "Prices must be stored in LKR and shown in the shopper's locale.",
+      "how": "Product prices are stored in LKR and formatted for the shopper's country.",
+      "users": ["buyer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Order request with stock and discounts",
+      "text": "A shopper must send a request for several variants, with a discount code and shipping.",
+      "how": "The request checks variant stock, applies discount rules, and adds shipping by quantity tier.",
+      "users": ["buyer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Order status history",
+      "text": "A shopper must see the current status of each order and a log of past changes.",
+      "how": "The orders page shows the status and a log of each status change.",
+      "users": ["buyer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Reviews after delivery",
+      "text": "A shopper must be able to review an item only after its order is delivered.",
+      "how": "The review action is offered only when the order status is delivered.",
+      "users": ["buyer"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Staff review of order requests",
+      "text": "Staff must approve, reject or move each order request through its allowed statuses.",
+      "how": "Each order has a set of allowed status changes, and the staff tools enforce them.",
+      "users": ["staff"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Wishlist and guest orders",
+      "text": "A shopper must be able to save products, and a guest order must be linked to an account later.",
+      "how": "A wishlist stores saved products, and a guest order can be claimed after sign-in.",
+      "users": ["buyer"],
+      "status": "built",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Tested size logic",
+      "text": "The size finder logic has unit tests in the web app."
+    },
+    {
+      "title": "Queued emails",
+      "text": "Order emails go through a queue instead of being sent inline."
+    },
+    {
+      "title": "Optimised product images",
+      "text": "Product images pass through an image optimiser in the web app."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Browse",
+      "text": "The shopper finds a piece by colour, fabric or budget."
+    },
+    {
+      "title": "Size",
+      "text": "The shopper enters measurements to get a size."
+    },
+    {
+      "title": "Request",
+      "text": "The shopper sends an order request with a discount code."
+    },
+    {
+      "title": "Review",
+      "text": "Staff review the request and set its status."
+    },
+    {
+      "title": "Track",
+      "text": "The shopper follows the status and can review after delivery."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "TanStack Router",
+    "Hono",
+    "oRPC",
+    "Drizzle ORM",
+    "Cloudflare D1",
+    "Tailwind CSS",
+    "Clerk"
+  ],
+  "limits": [
+    "Orders are requests. There is no card payment.",
+    "Shipping is a flat charge set by quantity tier."
+  ]
+}

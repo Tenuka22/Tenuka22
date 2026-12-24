@@ -1,0 +1,130 @@
+{
+  "slug": "learnhouse",
+  "title": "LearnHouse (fork)",
+  "summary": "My fork of LearnHouse, an open source learning platform, with Sinhala and Tamil support and self-hosting changes.",
+  "area": "education",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/learnhouse",
+  "live": null,
+  "started": "2026-10",
+  "updated": "2026-10",
+  "commits": 39,
+  "problem": "Schools in Sri Lanka need a learning platform that works in Sinhala and Tamil and can run on their own server.",
+  "contribution": "I made 39 commits on top of the upstream LearnHouse project. I added the Sinhala and Tamil interface, question sets, a community word filter, self-hosted email verification and the image build. The upstream LearnHouse team wrote the base platform.",
+  "users": [
+    {
+      "id": "school-admin",
+      "name": "School admin",
+      "goal": "Run a self-hosted LearnHouse for a school."
+    },
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "goal": "Build question sets and courses in Sinhala, Tamil or English."
+    },
+    {
+      "id": "learner",
+      "name": "Learner",
+      "goal": "Read courses and answer question sets in their own language."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Sinhala, Tamil and English",
+      "text": "The interface ships in English, Sinhala and Tamil only, and every page works under a language prefix.",
+      "how": "A locale registry lists the three languages. Translation files for each language sit in the web app's locales folder, and the language menu switches both the text and the URL.",
+      "users": ["learner", "teacher"],
+      "status": "built",
+      "source": "apps/web/lib/locale-registry.ts"
+    },
+    {
+      "title": "Question sets",
+      "text": "Teachers create question sets in folders, and learners answer them.",
+      "how": "API routers and services create question sets and folders, and a migration adds the question set tables.",
+      "users": ["teacher", "learner"],
+      "status": "built",
+      "source": "apps/api/src/routers/question_sets/question_sets.py"
+    },
+    {
+      "title": "Community word filter",
+      "text": "Discussion text is checked by a word filter that works for each script. It can reject a post or mask the words.",
+      "how": "A text filter service checks each post. Moderation, discussion and comment services apply its reject or mask mode.",
+      "users": ["learner", "school-admin"],
+      "status": "built",
+      "source": "apps/api/src/services/communities/text_filter.py"
+    },
+    {
+      "title": "Email verification for self-hosted installs",
+      "text": "A self-hosted install can require email verification before a user signs in.",
+      "how": "A setting in the API config turns the requirement on. The verification service and the setup service apply it.",
+      "users": ["school-admin"],
+      "status": "built",
+      "source": "apps/api/src/core/email_verification.py"
+    },
+    {
+      "title": "Same-origin API base",
+      "text": "The web app can call the API through its own domain.",
+      "how": "The web config reads an API base URL. The Next.js config proxies requests to the API on the same origin.",
+      "users": ["school-admin"],
+      "status": "built",
+      "source": "apps/web/services/config/config.ts"
+    },
+    {
+      "title": "Production compose stacks",
+      "text": "The repo keeps the production compose stacks for self-hosting.",
+      "how": "The deploy folder holds compose files, an env example and a deploy guide, merged from the separate compose repo.",
+      "users": ["school-admin"],
+      "status": "built",
+      "source": "deploy/docker-compose.production.yml"
+    },
+    {
+      "title": "Community image build",
+      "text": "CI builds the community image and pushes it to Docker Hub.",
+      "how": "A GitHub Actions workflow builds the community image and pushes it to Docker Hub.",
+      "users": ["school-admin"],
+      "status": "built",
+      "source": ".github/workflows/build-community.yaml"
+    }
+  ],
+  "quality": [
+    {
+      "title": "CI checks on main",
+      "text": "CI runs the API lint and the web checks on the main branch."
+    },
+    {
+      "title": "Tests for new routes",
+      "text": "The question set, word filter and magic-link code have automated tests in the API package."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Set up",
+      "text": "The school admin starts the production stack on a server."
+    },
+    {
+      "title": "Build",
+      "text": "The teacher creates a question set in a folder."
+    },
+    {
+      "title": "Learn",
+      "text": "The learner opens the set in Sinhala, Tamil or English."
+    },
+    {
+      "title": "Moderate",
+      "text": "The word filter checks community posts before they appear."
+    }
+  ],
+  "stack": [
+    "Python",
+    "FastAPI",
+    "TypeScript",
+    "Next.js",
+    "PostgreSQL",
+    "Redis",
+    "Docker"
+  ],
+  "limits": [
+    "This fork is 529 commits behind the upstream project at the time of this record.",
+    "Upstream changes must be merged by hand."
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "slug": "genigi",
+  "title": "GenIGI",
+  "summary": "Community site for Project IGI II modding, with the mods roadmap, sign-in and a contributor list read from GitHub.",
+  "area": "web",
+  "private": false,
+  "repo": "https://github.com/MotherOfProgrammers/GenIGI",
+  "live": null,
+  "started": "2026-10",
+  "updated": "2026-10",
+  "commits": 4,
+  "problem": "Returning players and newcomers want to know if the Project IGI II mod work is real and active, and how to take part.",
+  "contribution": "My 4 commits from 26 to 28 October 2026 add the theme switch and motion layer, the sign-in page with email and Google, the contributors list, and the arcade-style home page. Most of the repo is another contributor's work, including the modding tools.",
+  "users": [
+    {
+      "id": "player",
+      "name": "Returning player",
+      "goal": "Check whether the mod work is real and active."
+    },
+    {
+      "id": "newcomer",
+      "name": "Newcomer",
+      "goal": "Find out what GenIGI is and how to take part."
+    },
+    {
+      "id": "contributor",
+      "name": "Contributor",
+      "goal": "Find the repos and people, and sign in to follow the project."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Show the mod directions",
+      "text": "The mods page lists each direction with its stage.",
+      "how": "The page renders a list of directions, such as multiplayer and weapon data, each with a short status.",
+      "users": ["player"],
+      "status": "built",
+      "source": "genigi-frontend/app/mods/page.tsx"
+    },
+    {
+      "title": "Introduce the project",
+      "text": "The home page explains the project and its current state.",
+      "how": "The home page uses an arcade-style layout to present the project.",
+      "users": ["newcomer"],
+      "status": "built",
+      "source": "genigi-frontend/app/page.tsx"
+    },
+    {
+      "title": "Sign in with email or Google",
+      "text": "Visitors create an account or sign in with an email and password, or with Google.",
+      "how": "Better Auth stores accounts in SQLite. Google sign-in is enabled when its keys are set.",
+      "users": ["contributor"],
+      "status": "built",
+      "source": "genigi-frontend/app/auth.ts"
+    },
+    {
+      "title": "List contributors",
+      "text": "The site lists people who have committed to the project's repos.",
+      "how": "The contributors module reads the contributor list from GitHub and falls back to repo links if the request fails.",
+      "users": ["contributor", "newcomer"],
+      "status": "built",
+      "source": "genigi-frontend/app/contributors.ts"
+    },
+    {
+      "title": "Build a static site",
+      "text": "The site can be built into plain files for hosting.",
+      "how": "A build script writes a static export that can be served as files.",
+      "users": ["player"],
+      "status": "built",
+      "source": "genigi-frontend/scripts/build-pages.ts"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Cached contributor data",
+      "text": "Contributor data is cached for an hour and falls back to plain repo links if GitHub fails."
+    },
+    {
+      "title": "Honest copy",
+      "text": "Page copy does not claim release dates or features that are not built, as the product notes require."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Land",
+      "text": "The visitor opens the home page."
+    },
+    {
+      "title": "Read",
+      "text": "The visitor reads the mod directions and their stages."
+    },
+    {
+      "title": "Sign in",
+      "text": "The visitor creates an account or signs in."
+    },
+    {
+      "title": "Browse",
+      "text": "The visitor reads the contributor list."
+    },
+    {
+      "title": "Follow",
+      "text": "The visitor follows a link to the repo."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "Next.js",
+    "React",
+    "Better Auth",
+    "SQLite",
+    "GitHub Actions"
+  ],
+  "limits": [
+    "There is no public build and no release date. Nothing can be downloaded or played yet.",
+    "No Discord invite exists yet, so the site has no invite link.",
+    "The mods are research and prototypes, not finished features."
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "slug": "inviteme",
+  "title": "InviteMe",
+  "summary": "Wedding invitation web app where hosts send each guest party a private link to reply and print invite sheets.",
+  "area": "web",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/invite-me",
+  "live": "https://invite-me.tenu22.dev/",
+  "started": "2026-11",
+  "updated": "2026-12",
+  "commits": 93,
+  "problem": "Hosts need to invite guests, track replies and head counts, and print invite sheets without a paper list. Guest replies are often lost in chats.",
+  "contribution": "I built the app in 93 commits from November to December 2026, including the guest reply flow, the rate limits and the print sheet export.",
+  "users": [
+    {
+      "id": "host",
+      "name": "Host",
+      "goal": "Make an invite card, add guest parties and track replies"
+    },
+    {
+      "id": "guest",
+      "name": "Guest",
+      "goal": "Open a private link and reply yes, maybe or no"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Invite card from presets",
+      "text": "The host picks one of four card presets and fills in the wedding details.",
+      "how": "Card data is built by a shared card module, and each preset is a separate web app style.",
+      "users": ["host"],
+      "status": "built",
+      "source": "packages/api/src/invites/card.ts"
+    },
+    {
+      "title": "Guest parties with seat counts",
+      "text": "The host adds guest parties and sets how many seats each party has.",
+      "how": "Each party is stored with its own seat count, and the seat count caps how many guests can reply yes.",
+      "users": ["host"],
+      "status": "built",
+      "source": "packages/api/src/invites/party.ts"
+    },
+    {
+      "title": "Private link per party",
+      "text": "Each guest party gets its own link that only that party can use.",
+      "how": "A token module creates a link token for each party and the guest page resolves it.",
+      "users": ["host", "guest"],
+      "status": "built",
+      "source": "packages/api/src/invites/token.ts"
+    },
+    {
+      "title": "RSVP with head count",
+      "text": "A guest replies yes, maybe or no and gives a head count.",
+      "how": "The public RSVP procedure takes the reply and count, with a rate limit on repeated calls.",
+      "users": ["guest"],
+      "status": "built",
+      "source": "packages/api/src/routers/guest.ts"
+    },
+    {
+      "title": "Print sheets as PDF",
+      "text": "The host prints invite sheets in A4, A5 or A6 size, or exports them as a PDF.",
+      "how": "The server renders the print sheet page in a headless browser and returns a PDF of up to 300 sheets for signed-in hosts.",
+      "users": ["host"],
+      "status": "built",
+      "source": "apps/server/src/print-pdf.ts"
+    },
+    {
+      "title": "Sign in for hosts",
+      "text": "Hosts sign in with Google or GitHub before they manage an invite.",
+      "how": "Google and GitHub are the supported sign-in providers.",
+      "users": ["host"],
+      "status": "partial",
+      "source": "packages/api/src/invites/store.ts"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Rate-limited guest routes",
+      "text": "Public guest reads and RSVP posts are limited per IP, with the counter kept in a database."
+    },
+    {
+      "title": "Hashed rate-limit keys",
+      "text": "Rate-limit buckets are keyed by a SHA-256 hash, so the raw key is not stored."
+    },
+    {
+      "title": "Print limits",
+      "text": "PDF export is limited to signed-in hosts and 300 sheets per run."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Pick a card",
+      "text": "The host picks a preset and fills in the wedding details."
+    },
+    {
+      "title": "Add guest parties",
+      "text": "The host adds each party and sets its seat count."
+    },
+    {
+      "title": "Send links",
+      "text": "The host sends each party its private link."
+    },
+    {
+      "title": "Guest replies",
+      "text": "The guest opens the link and sends a yes, maybe or no with a head count."
+    },
+    {
+      "title": "Print or export",
+      "text": "The host prints A4, A5 or A6 sheets, or exports a PDF."
+    }
+  ],
+  "stack": ["TypeScript", "React", "Cloudflare Workers", "Cloudflare D1"],
+  "limits": ["Co-hosts are not built.", "Email codes are not built."]
+}

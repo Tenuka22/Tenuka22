@@ -1,0 +1,98 @@
+{
+  "slug": "omarchy-turbo-wifi",
+  "title": "Omarchy Wi-Fi Turbo",
+  "summary": "A top-bar toggle for Omarchy that switches to a performance profile and an optional user-supplied DPDK worker.",
+  "area": "systems",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/omarchy-turbo-wifi",
+  "live": null,
+  "started": "2026-11",
+  "updated": "2026-11",
+  "commits": 1,
+  "problem": "Wi-Fi performance can drop when the system saves power. This plugin lets a user switch to a high-performance profile on demand and switch back.",
+  "contribution": "I wrote the plugin in its one commit: the top-bar toggle, the control script, the plugin manifest and the README.",
+  "users": [
+    {
+      "id": "user",
+      "name": "Omarchy user",
+      "goal": "Switch on maximum Wi-Fi performance from the top bar, then switch it off."
+    },
+    {
+      "id": "developer",
+      "name": "Packet developer",
+      "goal": "Run a custom DPDK worker only while turbo is on."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Toggle from the top bar",
+      "text": "A button in the top bar must switch turbo on and off.",
+      "how": "The widget shows a speedometer icon when turbo is off and a lightning icon when it is on. It checks the state every 3 seconds.",
+      "users": ["user"],
+      "status": "built",
+      "source": "BarWidget.qml"
+    },
+    {
+      "title": "Set the performance profile",
+      "text": "Turbo must set the system power profile to performance.",
+      "how": "The script calls powerprofilesctl to set performance when turbo starts, and balanced when it stops.",
+      "users": ["user"],
+      "status": "built",
+      "source": "scripts/wifi-turbo.sh"
+    },
+    {
+      "title": "Run a custom worker",
+      "text": "A user script must run while turbo is on and stop when it is off.",
+      "how": "Enable starts the user's turbo-dpdk.sh script in the background and stores its process ID. Disable sends TERM, then KILL after one second.",
+      "users": ["developer"],
+      "status": "built",
+      "source": "scripts/wifi-turbo.sh"
+    },
+    {
+      "title": "Clean shutdown",
+      "text": "Turning turbo off must leave no worker running.",
+      "how": "Disable ends the stored process ID, runs a pattern kill as a backup, restores the profile and removes the state file.",
+      "users": ["user", "developer"],
+      "status": "built",
+      "source": "scripts/wifi-turbo.sh"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Strict script",
+      "text": "The control script runs with strict error settings, so it stops on the first failure."
+    },
+    {
+      "title": "Light polling",
+      "text": "The status check runs every 3 seconds, and nothing else runs in the background."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Click",
+      "text": "The user clicks the top-bar button."
+    },
+    {
+      "title": "Check",
+      "text": "The widget reads whether turbo is on."
+    },
+    {
+      "title": "Enable",
+      "text": "The script sets performance mode and starts the worker."
+    },
+    {
+      "title": "Disable",
+      "text": "The script stops the worker and restores balanced mode."
+    },
+    {
+      "title": "Refresh",
+      "text": "The icon updates on the next check."
+    }
+  ],
+  "stack": ["QML", "Quickshell", "Bash", "powerprofilesctl", "JSON manifest"],
+  "limits": [
+    "The script does not change any Wi-Fi power-saving setting yet.",
+    "The DPDK worker is a script the user writes, and the plugin does not include or check it.",
+    "If the worker fails to start, turbo is still marked as on."
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "lumina-lms",
+  "title": "Lumina LMS",
+  "summary": "A school learning platform for Sri Lanka, built around replayable recordings of lessons. Early stage: design system and API base.",
+  "area": "education",
+  "private": true,
+  "repo": null,
+  "live": null,
+  "started": "2026-12",
+  "updated": "2026-12",
+  "commits": 9,
+  "problem": "Students miss lessons and cannot replay what the teacher showed. Teachers need a way to store lesson material and share it, in Sinhala, Tamil and English.",
+  "contribution": "I wrote the project docs and the first code in 9 commits between 1 and 2 December 2026: the design system page, the API base and the database and local services setup.",
+  "users": [
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "goal": "Record a lesson and share its material with students."
+    },
+    {
+      "id": "student",
+      "name": "Student",
+      "goal": "Watch a lesson again and find the part they need."
+    },
+    {
+      "id": "admin",
+      "name": "School admin",
+      "goal": "Manage teachers and the syllabus."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Design system page",
+      "text": "The web app has a design page that shows the brand, colours, controls and mascot.",
+      "how": "A design route in the web app renders sections from a shared UI package built on shadcn/ui components.",
+      "users": ["teacher"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Typed API route",
+      "text": "The web app calls shared API handlers through one typed route.",
+      "how": "An RPC route in the web app passes calls to handlers in a shared API package. The API package has router tests.",
+      "users": ["teacher"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Local database and file store",
+      "text": "Developers can run a Postgres database and an S3-compatible file store locally.",
+      "how": "A Docker Compose file defines Postgres and MinIO. The database schema is defined with Drizzle.",
+      "users": ["admin"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Lesson recording",
+      "text": "Teachers record a lesson with workspace events, pen strokes and a second camera video.",
+      "how": "Only the design spec exists in the docs. No recorder code is in the repo yet.",
+      "users": ["teacher"],
+      "status": "partial",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Lint and format rules",
+      "text": "Biome lint and format rules are set for the repo."
+    },
+    {
+      "title": "API router tests",
+      "text": "The API package has router tests for its handlers."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Visit",
+      "text": "A visitor opens the web app, which serves the pages through the router."
+    },
+    {
+      "title": "Call",
+      "text": "The page calls the API through the typed RPC route."
+    },
+    {
+      "title": "Handle",
+      "text": "A shared handler in the API package runs the request."
+    },
+    {
+      "title": "Store",
+      "text": "The Drizzle schema defines the data. There are no lesson tables yet."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "React",
+    "TanStack Router",
+    "shadcn/ui",
+    "Drizzle ORM",
+    "PostgreSQL",
+    "MinIO",
+    "Better Auth",
+    "Biome"
+  ],
+  "limits": [
+    "No recorder, playback or quiz code is in the repo yet.",
+    "Quizzes and analytics are in the roadmap and are not in the preview."
+  ]
+}

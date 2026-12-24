@@ -1,0 +1,143 @@
+{
+  "slug": "playtech-store-v1",
+  "title": "Play Tech Store (first version)",
+  "summary": "The first web store for a PC parts shop, with prebuilt PCs, a custom build tool, cart, orders and an admin panel.",
+  "area": "commerce",
+  "private": true,
+  "repo": null,
+  "live": "https://playtech-store.vercel.app",
+  "started": "2024-05",
+  "updated": "2025-06",
+  "commits": 56,
+  "problem": "A PC parts shop needs an online catalog, prebuilt PC listings and a way to take order requests.",
+  "contribution": "I built the Next.js storefront and the admin panel for products, prebuilt PCs, orders, messages and settings.",
+  "users": [
+    {
+      "id": "shopper",
+      "name": "Shopper",
+      "goal": "Browse parts and prebuilt PCs, add them to a cart, and send an order request."
+    },
+    {
+      "id": "builder",
+      "name": "PC builder",
+      "goal": "Pick parts for a custom PC and download a summary."
+    },
+    {
+      "id": "staff",
+      "name": "Shop staff",
+      "goal": "Manage products, prebuilt PCs, order requests and contact messages."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Product catalog with search",
+      "text": "Shoppers must browse products page by page and search them by name.",
+      "how": "Product listing and search pages load products from the database, and each product has its own page with its variants and prices.",
+      "users": ["shopper"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Prebuilt PC listings",
+      "text": "Shoppers must see ready PCs by category, with a stock state for each.",
+      "how": "Prebuilt PCs carry a category (gaming, work, budget or archive) and a stock state (in stock, out of stock or pre-built).",
+      "users": ["shopper", "staff"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Custom PC build tool",
+      "text": "A builder must pick parts for a custom PC and see what is chosen.",
+      "how": "The build page keeps the chosen parts in client state and in a browser cookie for seven days, so the choice survives a reload.",
+      "users": ["builder"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Cart with variants",
+      "text": "Shoppers must add products to a cart, pick a variant, and change quantities.",
+      "how": "The cart is kept in a browser cookie, with each item's chosen variant and quantity.",
+      "users": ["shopper"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Order requests",
+      "text": "Shoppers must send an order request, and staff must approve or decline it.",
+      "how": "Each order request has a pending, approved or declined state, and the admin lists and opens each one.",
+      "users": ["shopper", "staff"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Order and quotation PDF",
+      "text": "Shoppers and builders must be able to get a printable summary of their order or build.",
+      "how": "A PDF component renders the selected items with the shop logo, the order number and the date.",
+      "users": ["shopper", "builder"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Admin catalog and prebuilt editor",
+      "text": "Staff must create and edit products and prebuilt PCs, and update the shop settings.",
+      "how": "Admin pages create and edit products and prebuilt PCs, and a settings page holds shop-wide values.",
+      "users": ["staff"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Contact form and messages",
+      "text": "Shoppers must send a message to the shop, and staff must read the messages in the admin.",
+      "how": "The contact form checks the email, the optional phone number and the message length before it saves the message, and the admin lists the messages.",
+      "users": ["shopper", "staff"],
+      "status": "built",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Checked contact form",
+      "text": "The contact form rejects a bad email, an invalid phone number and a short message before submit."
+    },
+    {
+      "title": "Generated database types",
+      "text": "Database types are generated from the live schema, so the pages match the table columns."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Browse or build",
+      "text": "The shopper browses products or prebuilt PCs, or the builder picks parts."
+    },
+    {
+      "title": "Fill the cart",
+      "text": "The chosen items and variants are kept in the cart cookie."
+    },
+    {
+      "title": "Send the request",
+      "text": "The shopper sends an order request from the cart."
+    },
+    {
+      "title": "Staff review",
+      "text": "Staff approve or decline the request in the admin."
+    },
+    {
+      "title": "Get the summary",
+      "text": "The shopper or builder downloads a PDF of the selection."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "Next.js 14",
+    "React",
+    "Supabase",
+    "Zustand",
+    "Zod",
+    "React Hook Form",
+    "Framer Motion"
+  ],
+  "limits": [
+    "Cart and build choices live in browser cookies, so they do not carry over to another device.",
+    "The shop takes order requests only. There is no online payment step."
+  ]
+}

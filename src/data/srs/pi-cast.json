@@ -1,0 +1,148 @@
+{
+  "slug": "pi-cast",
+  "title": "pi-cast",
+  "summary": "An interactive maths lesson platform. Teachers build equation lessons, and students change the equations while the lesson plays.",
+  "area": "education",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/pi-cast",
+  "live": "https://pi-cast-web.vercel.app",
+  "started": "2026-03",
+  "updated": "2026-04",
+  "commits": 95,
+  "problem": "Maths lessons are passive. Students watch a video and cannot try the equation themselves. pi-cast lets them change the equation during a recorded lesson.",
+  "contribution": "In 95 commits from 18 March to 3 April 2026, I built the lesson canvas, the calculation engine, the recording system and the admin area.",
+  "users": [
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "goal": "Build a lesson on a canvas and record it once."
+    },
+    {
+      "id": "student",
+      "name": "Student",
+      "goal": "Pause a lesson and change equations to see the graph move."
+    },
+    {
+      "id": "admin",
+      "name": "Administrator",
+      "goal": "Manage accounts and approve teacher requests."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Build lessons from blocks",
+      "text": "Teachers must place equation, chart and control blocks on a canvas.",
+      "how": "The block types are defined in one types file, and the canvas uses them to place and link blocks.",
+      "users": ["teacher"],
+      "status": "built",
+      "source": "apps/web/lib/block-system/types.ts"
+    },
+    {
+      "title": "Calculate linked equations",
+      "text": "Linked equations must update in the right order when a value changes.",
+      "how": "The calculation engine sorts nodes in order, caches results and marks only the changed nodes for recalculation.",
+      "users": ["teacher", "student"],
+      "status": "built",
+      "source": "apps/web/lib/block-system/node-calculation-engine.ts"
+    },
+    {
+      "title": "Draw graphs",
+      "text": "Equations must be drawn as graphs.",
+      "how": "The graph renderer draws linear, quadratic, cubic, exponential and trigonometric functions on a canvas.",
+      "users": ["teacher", "student"],
+      "status": "built",
+      "source": "apps/web/lib/visualization/graph-renderer.ts"
+    },
+    {
+      "title": "Piecewise function presets",
+      "text": "Teachers must be able to start a piecewise function from a preset.",
+      "how": "Preset templates hold the pieces, each with a constraint and a label, plus sliders for the variables.",
+      "users": ["teacher"],
+      "status": "built",
+      "source": "apps/web/lib/piecewise-templates.ts"
+    },
+    {
+      "title": "Record a lesson",
+      "text": "Teachers must record audio with timed teaching events.",
+      "how": "The event recorder timestamps events and audio segments, and keeps them in sync.",
+      "users": ["teacher"],
+      "status": "built",
+      "source": "apps/web/lib/recording-system/event-recorder.ts"
+    },
+    {
+      "title": "Replay with control",
+      "text": "Students must play a lesson and change values while it plays.",
+      "how": "The event replayer fires recorded events in time with the audio, and the playback hook lets the student adjust values.",
+      "users": ["student"],
+      "status": "built",
+      "source": "apps/web/lib/recording-system/event-replayer.ts"
+    },
+    {
+      "title": "Bookmarks and notes",
+      "text": "Students must save bookmarks and notes on a lesson.",
+      "how": "Bookmark and note manager components sit in the playback area.",
+      "users": ["student"],
+      "status": "built",
+      "source": "apps/web/components/playback/bookmark-manager.tsx"
+    },
+    {
+      "title": "Find lessons and edit profiles",
+      "text": "Users must browse lessons and edit their profile.",
+      "how": "The discovery view lists lessons with search and sorting, and a profile editor lets users update their details.",
+      "users": ["student", "teacher"],
+      "status": "built",
+      "source": "apps/web/components/lesson/lesson-discovery.tsx"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Integration test",
+      "text": "A test covers the recording flow from start to save."
+    },
+    {
+      "title": "Typed throughout",
+      "text": "The web app and the server are written in TypeScript."
+    },
+    {
+      "title": "Generated API client",
+      "text": "The web app calls the server through a client generated from the API spec."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Build",
+      "text": "A teacher places blocks on the lesson canvas."
+    },
+    {
+      "title": "Calculate",
+      "text": "Equations update and render as graphs."
+    },
+    {
+      "title": "Record",
+      "text": "The teacher records audio and the teaching events."
+    },
+    {
+      "title": "Replay",
+      "text": "A student plays the lesson and changes values."
+    },
+    {
+      "title": "Annotate",
+      "text": "The student saves bookmarks and notes."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "Next.js",
+    "React",
+    "Hono",
+    "Better Auth",
+    "Drizzle ORM",
+    "SQLite",
+    "Tailwind CSS"
+  ],
+  "limits": [
+    "Recording needs microphone access in the browser.",
+    "Only one integration test file exists.",
+    "The licence is FSL-1.1-Apache-2.0, so commercial use is restricted."
+  ]
+}

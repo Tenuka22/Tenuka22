@@ -1,0 +1,114 @@
+{
+  "slug": "web-template",
+  "title": "Web App Template",
+  "summary": "A private starter for a web product with sign-in, file storage, a data table and a form builder.",
+  "area": "web",
+  "private": true,
+  "repo": null,
+  "live": null,
+  "started": "2026-07",
+  "updated": "2026-08",
+  "commits": 4,
+  "problem": "A new product needs sign-in, file storage, tables and forms before its own features can start. This template provides those parts as working code.",
+  "contribution": "I cleaned up the dependencies in July, then built the sign-in fix, the file upload, the data table, the form builder and the shared UI components in August 2026.",
+  "users": [
+    {
+      "id": "member",
+      "name": "Member",
+      "goal": "Sign in and keep my own files."
+    },
+    {
+      "id": "visitor",
+      "name": "Visitor",
+      "goal": "Open a shared file without signing in."
+    },
+    {
+      "id": "builder",
+      "name": "Builder",
+      "goal": "Build a form from field types and see the answers in a table."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Sign in and own files",
+      "text": "Members sign in, and only the owner of a file can delete it.",
+      "how": "Sign-in runs through a hosted identity service. Only the owner of a file can remove it.",
+      "users": ["member"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Upload files",
+      "text": "Members upload files up to 10 MB and see their own list.",
+      "how": "The web app sends the file to the server, which stores it in hosted file storage and records it against the member's account.",
+      "users": ["member"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Share public files",
+      "text": "A stored file must open from a public link without sign-in.",
+      "how": "A public route serves the stored file by its identifier.",
+      "users": ["visitor"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Show records in a table",
+      "text": "Records must appear in a data table.",
+      "how": "A shared table component renders the rows the server returns.",
+      "users": ["builder"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Build forms",
+      "text": "Builders must create forms from a set of field types.",
+      "how": "Field types include text, number, select, date, slider and custom fields. Each type has its own settings.",
+      "users": ["builder"],
+      "status": "built",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Size limit",
+      "text": "Uploads over 10 MB are refused."
+    },
+    {
+      "title": "Shared UI",
+      "text": "Buttons, inputs and tables come from one shared UI package."
+    },
+    {
+      "title": "Shared types",
+      "text": "Client and server share API types from one package."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Sign in",
+      "text": "A member signs in to the app."
+    },
+    {
+      "title": "Upload",
+      "text": "The file is checked for size and stored."
+    },
+    {
+      "title": "List",
+      "text": "The member's files appear in a table."
+    },
+    {
+      "title": "Share",
+      "text": "A public link opens the stored file."
+    },
+    {
+      "title": "Delete",
+      "text": "The owner removes a file."
+    }
+  ],
+  "stack": ["TypeScript", "React", "Tailwind CSS"],
+  "limits": [
+    "The repo has no automated tests.",
+    "Files are stored as uploaded, with no previews or conversions."
+  ]
+}

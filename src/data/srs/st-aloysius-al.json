@@ -1,0 +1,142 @@
+{
+  "slug": "st-aloysius-al",
+  "title": "St. Aloysius' A/L Applications",
+  "summary": "An internal tool for St. Aloysius' College to enter, score, import and export Advanced Level applications.",
+  "area": "education",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/st-aloysius-college",
+  "live": null,
+  "started": "2026-06",
+  "updated": "2026-07",
+  "commits": 24,
+  "problem": "Advanced Level applications arrive as spreadsheets. The school needs to score each one, catch duplicates and track its status.",
+  "contribution": "I wrote all 24 commits in this repo. They cover the application form, scoring, Excel import and export, and the bilingual interface. No other contributor appears in the history.",
+  "users": [
+    {
+      "id": "clerk",
+      "name": "Admissions clerk",
+      "goal": "Enter applications and import them from a spreadsheet"
+    },
+    {
+      "id": "reviewer",
+      "name": "Reviewer",
+      "goal": "Check scores, set the status and export the list"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Enter an A/L application",
+      "text": "The clerk records an applicant's details, O/L results, co-curricular record and stream.",
+      "how": "The application form is built from one shared schema for the stream, the medium and the O/L subject options.",
+      "users": ["clerk"],
+      "status": "built",
+      "source": "apps/web/src/components/al_applications/application-form.tsx"
+    },
+    {
+      "title": "Score each application",
+      "text": "Each application gets a total score out of 83.",
+      "how": "The total adds the residence, O/L, co-curricular and stream scores, then caps the sum at 83.",
+      "users": ["reviewer"],
+      "status": "built",
+      "source": "packages/db/src/al-applications-schema.ts"
+    },
+    {
+      "title": "ICT minimum grade check",
+      "text": "The tool checks whether an applicant meets the grade rule for ICT.",
+      "how": "The rule passes when the applicant has a C or better in Mathematics or in ICT, and the ICT subject is taken.",
+      "users": ["reviewer"],
+      "status": "built",
+      "source": "packages/db/src/al-applications-schema.ts"
+    },
+    {
+      "title": "Import from a spreadsheet",
+      "text": "The clerk imports applications from an Excel file and reviews any duplicates.",
+      "how": "The import dialog reads the rows and lists each duplicate, so the clerk can merge or skip it.",
+      "users": ["clerk"],
+      "status": "built",
+      "source": "apps/web/src/components/al_applications/import-excel-dialog.tsx"
+    },
+    {
+      "title": "Merge duplicate records",
+      "text": "A duplicate row can be merged into the existing application.",
+      "how": "The merge dialog shows the new row beside the existing record before the clerk decides.",
+      "users": ["clerk"],
+      "status": "built",
+      "source": "apps/web/src/components/al_applications/merge-dialog.tsx"
+    },
+    {
+      "title": "Export to Excel",
+      "text": "The list of applications can be exported as a formatted Excel sheet.",
+      "how": "The export uses one layout file for headers, column colours and the status labels.",
+      "users": ["reviewer"],
+      "status": "built",
+      "source": "packages/api/src/xlsx-layout.ts"
+    },
+    {
+      "title": "Status tracking",
+      "text": "Each application has one status: pending, approved, rejected or waitlisted.",
+      "how": "The status is a fixed field in the database schema, and the list can be sorted by score.",
+      "users": ["reviewer"],
+      "status": "built",
+      "source": "packages/db/src/schema/al-applications.ts"
+    },
+    {
+      "title": "Score and stream analytics",
+      "text": "The reviewer sees how scores are spread and how applicants split by stream.",
+      "how": "The analytics page shows score ranges and stream counts from the same records.",
+      "users": ["reviewer"],
+      "status": "built",
+      "source": "apps/web/src/app/al_applications/analytics/page.tsx"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Shared schema",
+      "text": "The form, the API and the Excel export read from one schema file."
+    },
+    {
+      "title": "Bilingual screens",
+      "text": "The screens switch between English and Sinhala with a language toggle."
+    },
+    {
+      "title": "Type checks",
+      "text": "The project has type check scripts for the packages."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Clerk imports or enters",
+      "text": "Applications come in from a spreadsheet or the form."
+    },
+    {
+      "title": "Duplicates reviewed",
+      "text": "Duplicate rows are shown for a merge or skip decision."
+    },
+    {
+      "title": "Score calculated",
+      "text": "The total score is worked out from the four parts, capped at 83."
+    },
+    {
+      "title": "Reviewer sets status",
+      "text": "The reviewer sets approved, rejected, waitlisted or pending."
+    },
+    {
+      "title": "Excel exported",
+      "text": "The list is exported as a formatted sheet."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "Next.js",
+    "Hono",
+    "ORPC",
+    "Tailwind CSS",
+    "Drizzle ORM",
+    "Cloudflare D1",
+    "Better Auth"
+  ],
+  "limits": [
+    "Scoring rules and Excel column layout live in code, so a rule change needs a code update.",
+    "There is no written guide to the system yet."
+  ]
+}

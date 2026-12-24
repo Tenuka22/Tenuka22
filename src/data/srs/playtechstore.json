@@ -1,0 +1,147 @@
+{
+  "slug": "playtechstore",
+  "title": "Play Tech Store",
+  "summary": "Online store and PC build tool for a Sri Lankan PC parts shop, with an admin panel for orders, prices and discounts.",
+  "area": "commerce",
+  "private": true,
+  "repo": null,
+  "live": "https://playtechstore.lk/",
+  "started": "2026-07",
+  "updated": "2026-11",
+  "commits": 197,
+  "problem": "A PC parts shop needs one place to sell parts, quote custom PC builds, and manage stock, prices, discounts and orders.",
+  "contribution": "I built the storefront, the PC build tool and the admin panel for products, builds, stock, orders, discounts and reviews.",
+  "users": [
+    {
+      "id": "shopper",
+      "name": "Shopper",
+      "goal": "Find a part or a ready PC, check the price and warranty, and order."
+    },
+    {
+      "id": "builder",
+      "name": "PC builder",
+      "goal": "Pick parts for each slot, see the total, and get a quotation PDF."
+    },
+    {
+      "id": "staff",
+      "name": "Shop staff",
+      "goal": "Manage products, prices, stock, discounts, orders and reviews."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Product catalog with stock status",
+      "text": "Shoppers must see parts by category with brand, price in rupees, warranty, specs and stock status.",
+      "how": "Each product stores its category, status, whole-rupee price, optional compare-at price, warranty and specs, and the storefront reads them into listing and detail pages.",
+      "users": ["shopper", "staff"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Custom PC build tool",
+      "text": "A builder must choose one part per slot, see a running total, and save the build.",
+      "how": "The builder lists parts for each slot with search, adds the chosen part to the build and totals the prices in rupees.",
+      "users": ["builder"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Public build gallery",
+      "text": "Shoppers must browse saved builds by category and search them page by page.",
+      "how": "Builds carry a category (gaming, workstation or budget) and an official flag, and the listing page filters and pages them 12 at a time.",
+      "users": ["shopper", "builder"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Quotation PDF for builds",
+      "text": "A builder must be able to download the selected parts as a quotation PDF.",
+      "how": "The build builder renders a quotation component to PDF from the current selection.",
+      "users": ["builder"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Discounts and sale periods",
+      "text": "Staff must set percentage, fixed or free-shipping discounts with minimum amounts, usage limits and sale periods.",
+      "how": "Discounts link to products or builds and to rules and sale periods that can recur. An order keeps a copy of each discount it used, so later edits do not change past orders.",
+      "users": ["staff", "shopper"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Order workflow with courier tracking",
+      "text": "Staff must move each order through its status and record the courier and tracking number.",
+      "how": "Orders hold a status, courier name, tracking number, discount amounts and a total in whole rupees, and staff change them from the admin.",
+      "users": ["staff"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Product reviews with moderation",
+      "text": "Shoppers must leave ratings on products, and staff must approve them before they show and reply to them.",
+      "how": "Reviews start unapproved, can be marked as verified purchases, and staff can add a reply to each review.",
+      "users": ["shopper", "staff"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Homepage sliders and content",
+      "text": "Staff must manage homepage slider images and content sections without a code change.",
+      "how": "Sliders and content sections are stored as database rows that the homepage reads.",
+      "users": ["staff"],
+      "status": "built",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Whole-rupee prices",
+      "text": "Prices and totals are stored as whole rupee integers, so totals never carry decimal rounding."
+    },
+    {
+      "title": "Typed API inputs",
+      "text": "Every API input is checked against a schema before it reaches the database."
+    },
+    {
+      "title": "Search-friendly product pages",
+      "text": "Product and build pages set page titles, descriptions and structured product data."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Find a part or a build",
+      "text": "The shopper browses categories, searches, or opens a saved build."
+    },
+    {
+      "title": "Pick parts",
+      "text": "The builder chooses one part per slot and sees the running total."
+    },
+    {
+      "title": "Apply discounts",
+      "text": "Active discounts and sale periods reduce the totals at order time."
+    },
+    {
+      "title": "Place the order",
+      "text": "The order is saved with its items, discounts and total in whole rupees."
+    },
+    {
+      "title": "Staff update the order",
+      "text": "Staff move the order through its status and add courier tracking."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "Next.js",
+    "Hono",
+    "oRPC",
+    "Drizzle ORM",
+    "Cloudflare D1",
+    "Better Auth",
+    "Electrobun"
+  ],
+  "limits": [
+    "Market price tracking was removed in August 2026, so prices are set by hand.",
+    "The desktop app only opens the web app in a window."
+  ]
+}

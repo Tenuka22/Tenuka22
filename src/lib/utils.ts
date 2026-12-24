@@ -1,1 +1,3 @@
-export { cn } from "cn";
+/** Joins the truthy class names. */
+export const cn = (...classes: (string | false | null | undefined)[]) =>
+  classes.filter(Boolean).join(" ");

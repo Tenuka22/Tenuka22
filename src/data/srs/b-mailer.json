@@ -1,0 +1,64 @@
+{
+  "slug": "b-mailer",
+  "title": "b-mailer",
+  "summary": "A small Rust starter for mail automation. It loads mail settings from the environment and is still at an early stage.",
+  "area": "tools",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/b-mailer",
+  "live": null,
+  "started": "2026-11",
+  "updated": "2026-11",
+  "commits": 1,
+  "problem": "Scripts that send and read mail need their settings kept out of the source code.",
+  "contribution": "I wrote the single commit that set up the project, the settings loader and the entry point.",
+  "users": [
+    {
+      "id": "operator",
+      "name": "Operator",
+      "goal": "Set mail server details in a local file and start the tool"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Load mail settings from the environment",
+      "text": "Read SMTP and IMAP settings from environment variables when the tool starts.",
+      "how": "config.rs reads the settings with dotenvy and reports which one is missing.",
+      "users": ["operator"],
+      "status": "partial",
+      "source": "src/config.rs"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Clear error on missing settings",
+      "text": "A missing setting stops the start with an error that names it."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Copy the example file",
+      "text": "The operator copies the example env file and fills it in."
+    },
+    {
+      "title": "Load the settings",
+      "text": "The tool reads the settings when it starts."
+    },
+    {
+      "title": "Start the app",
+      "text": "The entry point stores the settings and exits."
+    }
+  ],
+  "stack": [
+    "Rust",
+    "dotenvy",
+    "anyhow",
+    "tokio",
+    "async-imap",
+    "async-native-tls",
+    "polars"
+  ],
+  "limits": [
+    "Sending and reading mail are not wired into the entry point yet.",
+    "The project has only the settings loader and the entry point so far."
+  ]
+}

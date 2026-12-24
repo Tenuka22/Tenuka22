@@ -1,0 +1,126 @@
+{
+  "slug": "randomly-divide",
+  "title": "Randomly Divide",
+  "summary": "A terminal app that splits a class roster into ten random groups, keeping genders apart and sizes even. For teachers.",
+  "area": "tools",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/randomly-divide",
+  "live": null,
+  "started": "2026-10",
+  "updated": "2026-10",
+  "commits": 7,
+  "problem": "Splitting a class into groups by hand takes time and tends to leave some groups unbalanced or mixed.",
+  "contribution": "I wrote the whole app: the random grouping rules, the CSV store, the Turso sync, the settings and stats pages and the terminal interface.",
+  "users": [
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "goal": "Split a class into ten fair groups and adjust the roster as people join or leave"
+    },
+    {
+      "id": "organiser",
+      "name": "Organiser",
+      "goal": "See how groups are spread across schools and keep the roster synced"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Split people into ten groups",
+      "text": "Assign each person to one of ten groups at random, with sizes kept even.",
+      "how": "pick_group in random.rs chooses a random group that keeps sizes balanced and never mixes genders in one group.",
+      "users": ["teacher"],
+      "status": "built",
+      "source": "src/random.rs"
+    },
+    {
+      "title": "Add a person to the roster",
+      "text": "Enter a new person's details in a form and see them in the roster at once.",
+      "how": "The Add Person modal collects the details and shows an identicon avatar built from a seed.",
+      "users": ["teacher"],
+      "status": "built",
+      "source": "src/pages/add_person.rs"
+    },
+    {
+      "title": "Save the roster to a CSV file",
+      "text": "Keep the roster in a CSV file that is loaded at start and saved on change.",
+      "how": "store.rs loads and writes people.csv.",
+      "users": ["teacher"],
+      "status": "built",
+      "source": "src/store.rs"
+    },
+    {
+      "title": "Remove people from groups",
+      "text": "Take a person out of a group and see the group update.",
+      "how": "The groups page handles the key that removes a person from their group.",
+      "users": ["teacher"],
+      "status": "built",
+      "source": "src/pages/groups.rs"
+    },
+    {
+      "title": "Sync the roster to Turso",
+      "text": "Keep a Turso database in step with the roster.",
+      "how": "db.rs connects to Turso, creates the schema, and polls the change data capture feed every few seconds. It falls back to a full refresh when CDC is unavailable.",
+      "users": ["organiser"],
+      "status": "built",
+      "source": "src/db.rs"
+    },
+    {
+      "title": "Show group and school stats",
+      "text": "Show how many people are in each group and school.",
+      "how": "The stats page draws bar charts for group sizes and school spread.",
+      "users": ["organiser"],
+      "status": "built",
+      "source": "src/pages/stats.rs"
+    }
+  ],
+  "quality": [
+    {
+      "title": "ChaCha-based random numbers",
+      "text": "Group picks use a ChaCha-based generator that reseeds itself."
+    },
+    {
+      "title": "Tests for grouping and CSV",
+      "text": "Unit tests cover the grouping rules, the removal logic and the CSV save and load path."
+    },
+    {
+      "title": "Paste does not become keystrokes",
+      "text": "Pasted text arrives as one chunk, so it cannot trigger shortcuts like q."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Add people",
+      "text": "The teacher adds each person with a form."
+    },
+    {
+      "title": "Assign groups",
+      "text": "The app places each person in a random group within the rules."
+    },
+    {
+      "title": "Save the roster",
+      "text": "The roster is written to the CSV file."
+    },
+    {
+      "title": "Sync to Turso",
+      "text": "Changes are pushed to the Turso database."
+    },
+    {
+      "title": "Review stats",
+      "text": "The organiser checks group and school counts."
+    }
+  ],
+  "stack": [
+    "Rust",
+    "ratatui",
+    "crossterm",
+    "csv",
+    "libsql",
+    "rand",
+    "serde",
+    "tokio"
+  ],
+  "limits": [
+    "Turso sync checks for changes every few seconds, so updates are not instant.",
+    "Older database engines use a full refresh instead of change data capture."
+  ]
+}

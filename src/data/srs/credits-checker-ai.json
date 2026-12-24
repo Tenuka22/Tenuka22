@@ -1,0 +1,98 @@
+{
+  "slug": "credits-checker-ai",
+  "title": "Credit Checker AI",
+  "summary": "A small script that scores one credit applicant as good or bad risk, using a saved Keras model.",
+  "area": "ai",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/credits-checker-ai",
+  "live": null,
+  "started": "2026-01",
+  "updated": "2026-01",
+  "commits": 3,
+  "problem": "A bank analyst wants to see a credit risk score from a trained model without writing the scoring code each time.",
+  "contribution": "I wrote the 3 commits from January 2026 that add the model, the dataset, the notebook and the scoring script.",
+  "users": [
+    {
+      "id": "analyst",
+      "name": "Credit analyst",
+      "goal": "Score one applicant as good or bad credit risk."
+    },
+    {
+      "id": "data-scientist",
+      "name": "Data scientist",
+      "goal": "Review the notebook, dataset and saved model."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Score one applicant",
+      "text": "The script returns the probability that one applicant is a good credit risk.",
+      "how": "It loads the saved model and preprocessing files, encodes one applicant in the saved feature order, and prints the probability and the class.",
+      "users": ["analyst"],
+      "status": "built",
+      "source": "main.py"
+    },
+    {
+      "title": "Keep the trained model",
+      "text": "The trained model is saved in the repo so it can be scored without retraining.",
+      "how": "A Keras model file is stored in the models folder and loaded by the script.",
+      "users": ["analyst"],
+      "status": "built",
+      "source": "models/credits.model.keras"
+    },
+    {
+      "title": "Explore and train in a notebook",
+      "text": "A notebook holds the data exploration and model work.",
+      "how": "A Jupyter notebook sits next to the script.",
+      "users": ["data-scientist"],
+      "status": "partial",
+      "source": "credits-model.ipynb"
+    },
+    {
+      "title": "Bundle the dataset",
+      "text": "The dataset used for the model is kept in the repo.",
+      "how": "The data is stored as an ARFF file in the datasets folder.",
+      "users": ["data-scientist"],
+      "status": "built",
+      "source": "datasets/credits.arff"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Fixed input values",
+      "text": "Applicant categories are typed with a fixed set of allowed values."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Load",
+      "text": "The script loads the saved model and preprocessing files."
+    },
+    {
+      "title": "Encode",
+      "text": "One applicant is encoded in the saved feature order."
+    },
+    {
+      "title": "Score",
+      "text": "The model returns a probability."
+    },
+    {
+      "title": "Print",
+      "text": "The script prints the class and the probability."
+    }
+  ],
+  "stack": [
+    "Python",
+    "TensorFlow",
+    "Keras",
+    "scikit-learn",
+    "pandas",
+    "joblib",
+    "Jupyter"
+  ],
+  "limits": [
+    "The applicant is hard-coded in main.py. There is no input file, API or batch scoring.",
+    "It is a script, not an installable package.",
+    "The model is not validated for real lending decisions."
+  ]
+}

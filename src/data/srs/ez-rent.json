@@ -1,0 +1,121 @@
+{
+  "slug": "ez-rent",
+  "title": "Ez-Rent",
+  "summary": "Predicts hotel room prices for a destination from scraped Booking.com listings, served by a FastAPI API.",
+  "area": "ai",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/ez-rent",
+  "live": null,
+  "started": "2026-01",
+  "updated": "2026-03",
+  "commits": 35,
+  "problem": "Travellers and analysts want a rough nightly price for a hotel room before they search by hand.",
+  "contribution": "I wrote the app across 35 commits from January to March 2026, covering the scraper, the price model, the database layer and the API.",
+  "users": [
+    {
+      "id": "analyst",
+      "name": "Analyst",
+      "goal": "Get a predicted nightly price for a hotel in a destination."
+    },
+    {
+      "id": "developer",
+      "name": "Developer",
+      "goal": "Query stored listings and prediction history through the API."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Scrape hotel listings",
+      "text": "The system collects hotel listings and details from Booking.com for a destination.",
+      "how": "An async scraper built on Playwright collects property and hotel detail data.",
+      "users": ["analyst"],
+      "status": "built",
+      "source": "server/app/scrapers/booking_com/orchestrator/scrape_booking_com_data.py"
+    },
+    {
+      "title": "Store listings and details",
+      "text": "Properties and hotel details are saved in a database for later use.",
+      "how": "SQLAlchemy models hold properties and hotel details. Alembic migrations track schema changes.",
+      "users": ["developer"],
+      "status": "built",
+      "source": "server/app/database/models.py"
+    },
+    {
+      "title": "Predict a room price",
+      "text": "The system predicts a nightly price for a listing from its features.",
+      "how": "Saved model files are loaded with input and output scalers. The predictor returns a price for each listing.",
+      "users": ["analyst"],
+      "status": "built",
+      "source": "server/app/prediction/model_predictor.py"
+    },
+    {
+      "title": "Scrape and predict in one request",
+      "text": "A client can start a scrape and get predictions for the results in one call.",
+      "how": "A POST endpoint runs the scraper and the predictor and returns the results.",
+      "users": ["analyst", "developer"],
+      "status": "built",
+      "source": "server/server/api/predictions.py"
+    },
+    {
+      "title": "Prediction history",
+      "text": "Past predictions can be listed through the API.",
+      "how": "A GET endpoint returns stored prediction records.",
+      "users": ["developer"],
+      "status": "built",
+      "source": "server/server/api/predictions.py"
+    },
+    {
+      "title": "Browse and compare properties",
+      "text": "Developers list properties, view one in detail, and compare several.",
+      "how": "The properties router exposes list, detail and compare endpoints over the stored data.",
+      "users": ["developer"],
+      "status": "built",
+      "source": "server/server/api/properties.py"
+    }
+  ],
+  "quality": [
+    {
+      "title": "API docs",
+      "text": "The API serves interactive documentation from FastAPI."
+    },
+    {
+      "title": "Schema migrations",
+      "text": "Database schema changes are made through Alembic migrations."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Request",
+      "text": "A client asks for a scrape and prediction for a destination."
+    },
+    {
+      "title": "Scrape",
+      "text": "The scraper reads the listing pages."
+    },
+    {
+      "title": "Store",
+      "text": "Listings and details are saved to the database."
+    },
+    {
+      "title": "Predict",
+      "text": "The model returns a price for each listing."
+    },
+    {
+      "title": "Return",
+      "text": "The API returns the predictions and keeps them as history."
+    }
+  ],
+  "stack": [
+    "Python",
+    "FastAPI",
+    "SQLAlchemy",
+    "Alembic",
+    "Playwright",
+    "SQLite"
+  ],
+  "limits": [
+    "It predicts hotel room prices only, not rental or sale prices.",
+    "The scraper depends on the current Booking.com page structure and will need changes when it changes.",
+    "The code is licensed PolyForm Noncommercial 1.0.0, so it is not for commercial use."
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "slug": "upuli",
+  "title": "Design Studio Site and Admin",
+  "summary": "Public site and admin app for a creative studio, with previous works, blog posts, brand products and an inbox.",
+  "area": "web",
+  "private": true,
+  "repo": null,
+  "live": null,
+  "started": "2026-03",
+  "updated": "2026-04",
+  "commits": 170,
+  "problem": "A creative studio needs one place to show its work, publish posts and sell brand products, and needs its own admin app to keep this content up to date.",
+  "contribution": "I built the public site and the admin app in 170 commits from March to April 2026.",
+  "users": [
+    {
+      "id": "visitor",
+      "name": "Visitor",
+      "goal": "Browse works, posts and products and send a message"
+    },
+    {
+      "id": "admin",
+      "name": "Studio owner",
+      "goal": "Publish works, posts and products and read messages"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Previous works and clients",
+      "text": "The owner adds previous works and the clients behind them.",
+      "how": "The admin app has create, edit and list screens for works and client records.",
+      "users": ["admin", "visitor"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Blog posts",
+      "text": "The owner writes blog posts that the public site shows.",
+      "how": "The admin app has list, new and edit screens for blog posts, and the public site has list and detail pages.",
+      "users": ["admin", "visitor"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Brand collections and products",
+      "text": "The owner publishes brand collections and products.",
+      "how": "The admin app manages collections and products, and the public site shows each one on its own page.",
+      "users": ["admin", "visitor"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Education records",
+      "text": "The owner lists education achievements, records and skills.",
+      "how": "The admin app has screens for each education type.",
+      "users": ["admin"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Contact inbox",
+      "text": "Visitors send a message, and the owner reads it in the admin app.",
+      "how": "The admin app has a contact list and detail screen for messages.",
+      "users": ["visitor", "admin"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Image library",
+      "text": "The owner uploads and reuses images across works, posts and products.",
+      "how": "The admin app has an image screen, and the public site loads images through a URL helper.",
+      "users": ["admin"],
+      "status": "partial",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Separate admin app",
+      "text": "The admin screens run as their own app, apart from the public site."
+    },
+    {
+      "title": "Generated API client",
+      "text": "The public site's API client is generated from the server's OpenAPI spec, which keeps calls typed."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Sign in",
+      "text": "The owner signs in to the admin app."
+    },
+    {
+      "title": "Publish",
+      "text": "The owner adds a work, a blog post or a product."
+    },
+    {
+      "title": "Browse",
+      "text": "The visitor browses works, posts and products on the public site."
+    },
+    {
+      "title": "Contact",
+      "text": "The visitor sends a message through the contact page."
+    },
+    {
+      "title": "Reply",
+      "text": "The owner reads the message in the admin inbox."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "React",
+    "Vite",
+    "Cloudflare Workers",
+    "OpenAPI client generation"
+  ],
+  "limits": []
+}

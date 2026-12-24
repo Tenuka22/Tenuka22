@@ -1,0 +1,152 @@
+{
+  "slug": "aloysiuscollege",
+  "title": "St. Aloysius' College",
+  "summary": "The public website and content editor for St. Aloysius' College in Galle, with club gallery review.",
+  "area": "education",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/aloysius",
+  "live": "https://aloysiuscollege.lk/",
+  "started": "2026-09",
+  "updated": "2026-11",
+  "commits": 105,
+  "problem": "The college needs one site where staff update news, pages and club galleries without a developer. Club photos need a check before they reach the public.",
+  "contribution": "I built the CMS editing and publishing, the club gallery review flow, the sitemap and SEO rules, and the holding page on the main domain. My co-developer rebuilt most public pages to the approved design and set up production deployment.",
+  "users": [
+    {
+      "id": "visitor",
+      "name": "Prospective family or visitor",
+      "goal": "Read about the college, its news, galleries and contact details"
+    },
+    {
+      "id": "editor",
+      "name": "CMS editor",
+      "goal": "Update pages, news and notices, and publish them"
+    },
+    {
+      "id": "club-admin",
+      "name": "Club administrator",
+      "goal": "Submit a gallery of club photos for review"
+    },
+    {
+      "id": "admin",
+      "name": "Site administrator",
+      "goal": "Keep the site running and manage accounts"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Publish news posts",
+      "text": "Editors write news posts that appear on the public news page, newest first.",
+      "how": "A news post has a title, summary, body, category and cover image. The public list and the CMS list read the same query.",
+      "users": ["editor", "visitor"],
+      "status": "built",
+      "source": "packages/api/src/routers/cms/news-posts.ts"
+    },
+    {
+      "title": "Draft and publish page content",
+      "text": "Editors change page content as drafts and publish it without losing earlier versions.",
+      "how": "Each change is stored as a content version holding the full block state. The live page shows the last published version, and older versions can be restored.",
+      "users": ["editor"],
+      "status": "built",
+      "source": "packages/db/src/schema/cms.ts"
+    },
+    {
+      "title": "Review club galleries",
+      "text": "A club administrator submits a gallery of photos, and a CMS reviewer approves or rejects the whole gallery.",
+      "how": "One review decision covers the whole gallery and records the reviewer and time. Only approved galleries are published.",
+      "users": ["club-admin", "editor"],
+      "status": "built",
+      "source": "packages/api/src/routers/club/review-gallery.ts"
+    },
+    {
+      "title": "Show approved galleries publicly",
+      "text": "Visitors browse approved club galleries without signing in.",
+      "how": "The public gallery query needs no session and filters on approved status.",
+      "users": ["visitor"],
+      "status": "built",
+      "source": "packages/api/src/routers/club/list-approved-galleries.ts"
+    },
+    {
+      "title": "Upload and store images",
+      "text": "Editors upload images that the site stores and serves for pages and news.",
+      "how": "The upload step creates a unique storage key from the file name, and the file is kept in object storage.",
+      "users": ["editor", "club-admin"],
+      "status": "built",
+      "source": "packages/api/src/routers/files/get-upload-url.ts"
+    },
+    {
+      "title": "Keep admissions sign-in working",
+      "text": "While the new site is built, the main domain keeps shared admissions sign-in cookies current.",
+      "how": "A small static server on the main domain rewrites the shared cookies on each page view, in the format the admissions portal uses.",
+      "users": ["visitor"],
+      "status": "built",
+      "source": "apps/building/src/lib/sync-admissions-cookies.ts"
+    },
+    {
+      "title": "Role-based access",
+      "text": "Four roles decide which areas each signed-in person can open.",
+      "how": "Roles are admin, cms, club-admin and user. Each role gets a fixed set of permissions for files, CMS content and club content.",
+      "users": ["admin", "editor", "club-admin"],
+      "status": "built",
+      "source": "packages/auth/src/permissions.ts"
+    },
+    {
+      "title": "Sitemap of public pages",
+      "text": "Search engines get a sitemap that lists only public pages.",
+      "how": "The sitemap includes only URLs that answer 200 and may be indexed. Private areas never appear in it.",
+      "users": ["visitor"],
+      "status": "built",
+      "source": "apps/web/src/lib/sitemap.ts"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Private areas hidden",
+      "text": "Sign-in and editor areas are kept out of the sitemap and search results."
+    },
+    {
+      "title": "Typed API input",
+      "text": "Every API input is checked against a schema before the handler runs, with length limits on text fields."
+    },
+    {
+      "title": "Shared design system",
+      "text": "Pages and CMS screens use one shared component package and design tokens."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Editor changes a page",
+      "text": "An editor changes a block and saves the change as a draft."
+    },
+    {
+      "title": "Editor publishes",
+      "text": "Publishing makes the new version the live one for that page."
+    },
+    {
+      "title": "Club submits gallery",
+      "text": "A club administrator sends a gallery of photos for review."
+    },
+    {
+      "title": "Reviewer decides",
+      "text": "A CMS reviewer approves or rejects the whole gallery in one step."
+    },
+    {
+      "title": "Visitor reads",
+      "text": "Visitors see the published pages and approved galleries."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "TanStack Start",
+    "oRPC",
+    "Drizzle ORM",
+    "SQLite",
+    "Better Auth",
+    "StyleX",
+    "MinIO"
+  ],
+  "limits": [
+    "Sports, houses and prefects are not shown on the site. There is no sports data model yet.",
+    "A club's name and slug cannot be changed after it is created."
+  ]
+}

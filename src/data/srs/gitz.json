@@ -1,0 +1,126 @@
+{
+  "slug": "gitz",
+  "title": "gitz",
+  "summary": "A Rust command-line tool that writes commit messages and READMEs from your git changes with an AI model. For developers.",
+  "area": "tools",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/gitz",
+  "live": "https://crates.io/crates/gitz-cli",
+  "started": "2025-12",
+  "updated": "2026-01",
+  "commits": 48,
+  "problem": "Writing clear commit messages and project READMEs takes time, and developers often skip them. gitz drafts both from the code that changed.",
+  "contribution": "I wrote the commit and README generators and the Gemini and Cerebras provider code. Pull requests by utopyin added the commit scope argument, the no-emoji flag and the provider options, and I merged them.",
+  "users": [
+    {
+      "id": "developer",
+      "name": "Developer",
+      "goal": "Get a clear commit message from staged or recent changes"
+    },
+    {
+      "id": "maintainer",
+      "name": "Maintainer",
+      "goal": "Generate a README from a repo's own files"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Write a commit message from the diff",
+      "text": "Read staged or recent changes and draft a commit message for them.",
+      "how": "The diff is read by handlers/commit/diff.rs, filtered and sent to the model with up to three retries.",
+      "users": ["developer"],
+      "status": "built",
+      "source": "src/handlers/commit/message.rs"
+    },
+    {
+      "title": "Filter noisy files before the model sees them",
+      "text": "Leave out lock files and checksum files, and put config files first, so the prompt stays within its limit.",
+      "how": "filter.rs skips .lock and .sum files, ranks config files first and caps the context at 8000 characters.",
+      "users": ["developer"],
+      "status": "built",
+      "source": "src/handlers/commit/filter.rs"
+    },
+    {
+      "title": "Choose a commit style",
+      "text": "Write messages in conventional commit style, with or without emoji.",
+      "how": "The --no-emoji flag selects a different system prompt in message.rs.",
+      "users": ["developer"],
+      "status": "built",
+      "source": "src/handlers/commit/message.rs"
+    },
+    {
+      "title": "Commit with the generated message",
+      "text": "Optionally run git commit with the message that was generated.",
+      "how": "The --commit flag is defined in the CLI model, which sets the commit option for the run.",
+      "users": ["developer"],
+      "status": "built",
+      "source": "src/models/cli.rs"
+    },
+    {
+      "title": "Use Gemini or Cerebras as the model",
+      "text": "Pick the AI provider and model from the command line.",
+      "how": "create_provider in handlers/ai/mod.rs builds the Gemini or Cerebras client. Gemini model names are mapped in gemini_provider.rs.",
+      "users": ["developer"],
+      "status": "built",
+      "source": "src/handlers/ai/mod.rs"
+    },
+    {
+      "title": "Generate a README from a repo",
+      "text": "Analyse a repo's files and write a README for it with the model.",
+      "how": "handlers/readme/ analyses the files, builds prompts and writes the README through generator.rs.",
+      "users": ["maintainer"],
+      "status": "partial",
+      "source": "src/handlers/readme/generator.rs"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Retries on model failure",
+      "text": "A failed model call is retried up to three times before the tool reports an error."
+    },
+    {
+      "title": "Large diffs are trimmed",
+      "text": "The diff filter caps the prompt context, so large changes do not overflow the model input."
+    },
+    {
+      "title": "Build and test in CI",
+      "text": "CI builds and tests on every push and pull request to main, and builds release binaries for Linux, Windows and macOS."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Stage changes",
+      "text": "The developer stages changes or leaves them in the working tree."
+    },
+    {
+      "title": "Read the diff",
+      "text": "gitz reads the diff for the chosen scope."
+    },
+    {
+      "title": "Filter the diff",
+      "text": "Lock files and checksum files are dropped and the rest is capped in size."
+    },
+    {
+      "title": "Ask the model",
+      "text": "The diff goes to Gemini or Cerebras with the chosen style prompt."
+    },
+    {
+      "title": "Clean and show",
+      "text": "Extra wrapper text is stripped and the message is printed, or committed when asked."
+    }
+  ],
+  "stack": [
+    "Rust",
+    "clap",
+    "tokio",
+    "tokio-retry",
+    "reqwest",
+    "gemini-rust",
+    "dotenvy",
+    "GitHub Actions"
+  ],
+  "limits": [
+    "Only Gemini and Cerebras are supported as AI providers.",
+    "The reply cleaner removes known prefixes, so an unusual model reply can keep extra text."
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "slug": "aloysius-g1",
+  "title": "Aloysius Admissions",
+  "summary": "A Grade 1 application and scoring system for a school, with a guardian form, a marking scheme and PDF marking sheets.",
+  "area": "education",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/aloysius-g1",
+  "live": "https://aloysius-g1-web.vercel.app",
+  "started": "2026-08",
+  "updated": "2026-12",
+  "commits": 224,
+  "problem": "Guardians need to apply for Grade 1 places. The school needs to score each application under its marking scheme and check it against the admission rules.",
+  "contribution": "I built most of the application, scoring and admin screens in 224 commits, including the 2026 marking scheme, the eligibility rules and the PDF marking sheet. A co-developer made two commits.",
+  "users": [
+    {
+      "id": "guardian",
+      "name": "Guardian",
+      "goal": "Submit a Grade 1 application and check its progress"
+    },
+    {
+      "id": "staff",
+      "name": "Staff member",
+      "goal": "Score applications and check them against the scheme"
+    },
+    {
+      "id": "admin",
+      "name": "Administrator",
+      "goal": "Manage applications, the school catalog and access requests"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Guardian application form",
+      "text": "A guardian fills in the applicant, guardian, residence and marking-scheme details and submits them.",
+      "how": "The application form is split into steps with validation for each step. The Sinhala and English names are both required.",
+      "users": ["guardian"],
+      "status": "built",
+      "source": "apps/web/src/components/g1/application/application-form.tsx"
+    },
+    {
+      "title": "Saved drafts and access key",
+      "text": "A guardian can save a draft and return to it later with an access key.",
+      "how": "Drafts are kept in a local cache and in the application store. A key identifies each application.",
+      "users": ["guardian"],
+      "status": "built",
+      "source": "apps/web/src/lib/g1/draft-local-cache.ts"
+    },
+    {
+      "title": "Birth-date eligibility",
+      "text": "The system checks that the applicant's age fits the intake year's birth-date window.",
+      "how": "The window is calculated from the intake year and the age rule on the cutoff date of 31 January.",
+      "users": ["guardian", "staff"],
+      "status": "built",
+      "source": "apps/web/src/lib/g1/eligibility.ts"
+    },
+    {
+      "title": "Marking scheme scoring",
+      "text": "Each application is scored in every category of the marking scheme.",
+      "how": "The scoring code uses the marks and caps from one scheme file, so each category stays within its maximum.",
+      "users": ["staff", "admin"],
+      "status": "built",
+      "source": "apps/web/src/lib/g1/scoring.ts"
+    },
+    {
+      "title": "Marking scheme constants",
+      "text": "All marks, caps and hints come from one scheme file for the 2026 intake.",
+      "how": "The scheme file is the single source for the numbers that scoring and the hint text use.",
+      "users": ["staff"],
+      "status": "built",
+      "source": "apps/web/src/lib/g1/marking-scheme.ts"
+    },
+    {
+      "title": "Intake year selection",
+      "text": "Admin screens and the API show one intake year at a time.",
+      "how": "The year is kept in the URL search parameters and is cleaned up when it is read.",
+      "users": ["admin", "staff"],
+      "status": "built",
+      "source": "apps/web/src/lib/g1/intake-year.ts"
+    },
+    {
+      "title": "Interview timetable",
+      "text": "The guardian sees the interview days for the intake.",
+      "how": "The days are read from a shared schedule sheet, which lists one tab per interview day. Past days drop off the picker.",
+      "users": ["guardian"],
+      "status": "built",
+      "source": "packages/api/src/interview-schedule.ts"
+    },
+    {
+      "title": "PDF marking sheet",
+      "text": "A submitted application can be printed as a marking-scheme verification sheet.",
+      "how": "The PDF lays out the applicant's details and a ruled table for the interview boards.",
+      "users": ["guardian", "staff"],
+      "status": "built",
+      "source": "apps/web/src/lib/g1/application-pdf.ts"
+    },
+    {
+      "title": "Admin application editor",
+      "text": "Admins create and edit applications through a stripped admin form.",
+      "how": "The admin form shows the same fields as the guardian form, without the guardian steps.",
+      "users": ["admin"],
+      "status": "built",
+      "source": "apps/web/src/components/g1/admin/admin-application-form.tsx"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Unit tests for rules",
+      "text": "Scoring, eligibility, validation and the intake-year parser have unit tests."
+    },
+    {
+      "title": "Step validation",
+      "text": "Each form step is validated with a schema before the guardian moves on."
+    },
+    {
+      "title": "Two-name entry",
+      "text": "Applicant names are taken in English and in Sinhala."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Guardian opens form",
+      "text": "The guardian starts a draft and receives an access key."
+    },
+    {
+      "title": "Steps validated",
+      "text": "Each step is checked before the guardian moves on."
+    },
+    {
+      "title": "Application submitted",
+      "text": "The guardian submits the completed application."
+    },
+    {
+      "title": "Staff scores",
+      "text": "Staff score each category against the marking scheme."
+    },
+    {
+      "title": "Marking sheet printed",
+      "text": "The application is printed as a marking-scheme sheet."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "React 19",
+    "TanStack Start",
+    "Tailwind CSS",
+    "oRPC",
+    "Drizzle ORM",
+    "SQLite",
+    "Bun",
+    "Vitest"
+  ],
+  "limits": [
+    "The intake year defaults to a fixed value in code, so each new year needs a code change.",
+    "The interview days come from an external schedule sheet, so the picker depends on that sheet being kept up to date."
+  ]
+}

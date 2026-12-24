@@ -1,0 +1,86 @@
+{
+  "slug": "cell",
+  "title": "Cell",
+  "summary": "A starter monorepo for a typed full-stack app. It has an RPC API, a web app and Cloudflare deployment code.",
+  "area": "tools",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/cell",
+  "live": null,
+  "started": "2026-06",
+  "updated": "2026-06",
+  "commits": 4,
+  "problem": "Setting up a typed API, a database and a web app on Cloudflare takes many steps. Cell is a starting point with those parts wired together.",
+  "contribution": "I set up the monorepo layout, the RPC dependencies and the deployment config in four commits, and added the licence.",
+  "users": [
+    {
+      "id": "developer",
+      "name": "Developer",
+      "goal": "Start a typed full-stack app on Cloudflare from one repo."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Typed RPC API",
+      "text": "The API must expose typed procedures that the web app can call.",
+      "how": "An Effect RPC spec defines the hello and listUsers procedures. The server package serves them through a service layer.",
+      "users": ["developer"],
+      "status": "built",
+      "source": "packages/api/src/Spec.ts"
+    },
+    {
+      "title": "List users",
+      "text": "The API must return a list of users.",
+      "how": "listUsers returns two hard-coded users, Alice and Bob. No database read is wired yet.",
+      "users": ["developer"],
+      "status": "partial",
+      "source": "packages/api/src/Service.ts"
+    },
+    {
+      "title": "Infrastructure in code",
+      "text": "The database, the API and the web site must be declared in code and deployed to Cloudflare.",
+      "how": "An Alchemy file in the repo root describes the D1 database, the API service and the Vite web site.",
+      "users": ["developer"],
+      "status": "partial",
+      "source": "alchemy.run.ts"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Typed contracts",
+      "text": "Procedure inputs and outputs come from one spec file that both client and server use."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Define",
+      "text": "A procedure is added to the RPC spec."
+    },
+    {
+      "title": "Implement",
+      "text": "The service provides the handler for the procedure."
+    },
+    {
+      "title": "Serve",
+      "text": "The API package serves the procedures to the web app."
+    },
+    {
+      "title": "Deploy",
+      "text": "Alchemy provisions the database, the API and the web site on Cloudflare."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "Bun",
+    "Effect",
+    "Drizzle ORM",
+    "Cloudflare D1",
+    "Alchemy",
+    "React",
+    "Tailwind CSS"
+  ],
+  "limits": [
+    "The database schema file is empty, so no tables are defined yet.",
+    "The user list is hard-coded.",
+    "The web home page shows placeholder text."
+  ]
+}

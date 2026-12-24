@@ -1,0 +1,124 @@
+{
+  "slug": "petal-house-demo",
+  "title": "Petal House",
+  "summary": "Demo website for a Galle florist: browse bouquets, save favourites, and send an order on WhatsApp.",
+  "area": "commerce",
+  "private": true,
+  "repo": null,
+  "live": "https://tenuka22-petal-house-demo.vercel.app",
+  "started": "2026-11",
+  "updated": "2026-11",
+  "commits": 12,
+  "problem": "A small florist in Galle needs an online shop that shows its products and takes orders without a payment gateway.",
+  "contribution": "I built the whole demo in November 2026: the catalogue, cart, wishlist, checkout hand-off, search and filters, and the motion layer.",
+  "users": [
+    {
+      "id": "shopper",
+      "name": "Shopper",
+      "goal": "Find a bouquet or gift and send the order on WhatsApp."
+    },
+    {
+      "id": "owner",
+      "name": "Shop owner",
+      "goal": "Review the shop and accounts from a dashboard."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Browse by category",
+      "text": "Shoppers browse products grouped into categories such as bouquets, buckets and soft toys.",
+      "how": "The catalogue is read from a local data file and grouped by category on the shop pages.",
+      "users": ["shopper"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Search and filter products",
+      "text": "Shoppers narrow the product list by text and by category.",
+      "how": "Search and category filters change the product list on the client.",
+      "users": ["shopper"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Keep a cart in the browser",
+      "text": "Shoppers add products to a cart that stays after a page reload.",
+      "how": "The cart is stored in the browser and shown in a drawer.",
+      "users": ["shopper"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Save products to a wishlist",
+      "text": "Shoppers save products to come back to later.",
+      "how": "The wishlist is kept alongside the cart in the browser.",
+      "users": ["shopper"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Send an order on WhatsApp",
+      "text": "The checkout form turns the cart into a message and opens WhatsApp to send it.",
+      "how": "The order text is composed from the form and the cart and sent through a WhatsApp link. No card details are taken on the site.",
+      "users": ["shopper"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Sign in and a dashboard",
+      "text": "Shoppers can create an account and sign in. A dashboard screen exists for the owner.",
+      "how": "Account pages are built on an auth library with a database behind it. The dashboard is a secondary area with limited content.",
+      "users": ["owner", "shopper"],
+      "status": "partial",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Visual checks",
+      "text": "Mobile and desktop layouts were checked in a browser before handover."
+    },
+    {
+      "title": "Shared UI kit",
+      "text": "Buttons, forms and motion effects come from one shared component package."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Browse",
+      "text": "The shopper opens a category page."
+    },
+    {
+      "title": "Find",
+      "text": "Search and filters narrow the list."
+    },
+    {
+      "title": "Save",
+      "text": "The shopper adds items to the cart or wishlist."
+    },
+    {
+      "title": "Review",
+      "text": "The cart drawer shows the items and total."
+    },
+    {
+      "title": "Order",
+      "text": "The checkout form opens a WhatsApp message with the order."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "TanStack Start",
+    "React",
+    "oRPC",
+    "Drizzle ORM",
+    "SQLite",
+    "Better Auth",
+    "Bun",
+    "Tailwind CSS",
+    "shadcn/ui"
+  ],
+  "limits": [
+    "Products come from a local data file, not a shop database.",
+    "No payment is taken on the site. Orders are sent to WhatsApp and are not stored by the site."
+  ]
+}

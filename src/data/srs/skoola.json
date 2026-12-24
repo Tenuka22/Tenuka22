@@ -1,0 +1,140 @@
+{
+  "slug": "skoola",
+  "title": "Skoola",
+  "summary": "A school management system for Sri Lankan schools: students, staff, attendance, timetables, exams and fees.",
+  "area": "education",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/Skoola",
+  "live": null,
+  "started": "2026-01",
+  "updated": "2026-03",
+  "commits": 478,
+  "problem": "Schools keep students, staff, marks and fees in separate sheets. This system keeps them in one place for Sri Lankan schools.",
+  "contribution": "I built the Rust backend modules, the web screens and the seed data across 478 commits from January to March 2026.",
+  "users": [
+    {
+      "id": "admin",
+      "name": "School administrator",
+      "goal": "Run students, staff, exams and fees in one system."
+    },
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "goal": "Mark attendance, plan topics and enter exam marks."
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian",
+      "goal": "Read messages and follow a child's attendance and marks."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Students and guardians",
+      "text": "The system keeps student records and links each student to guardians.",
+      "how": "Student, guardian and class assignment handlers in the backend create and update these records.",
+      "users": ["admin", "guardian"],
+      "status": "built",
+      "source": "backend/src/handlers/students/student_guardian.rs"
+    },
+    {
+      "title": "Student attendance",
+      "text": "Teachers mark attendance for a class or a single student and see attendance reports.",
+      "how": "Handlers mark attendance in bulk or one student at a time, calculate percentages, list low attendance and send absence notices.",
+      "users": ["teacher", "admin"],
+      "status": "built",
+      "source": "backend/src/handlers/students/student_attendance.rs"
+    },
+    {
+      "title": "Substitution plans",
+      "text": "Admins create and list substitution plans for teacher cover.",
+      "how": "Substitution plan handlers create and list plans for a day's cover.",
+      "users": ["admin", "teacher"],
+      "status": "built",
+      "source": "backend/src/handlers/academic/substitution_plans.rs"
+    },
+    {
+      "title": "Exams and z-scores",
+      "text": "Admins set up exams and grading, and the system calculates standardised marks.",
+      "how": "Handlers manage exam structures, grading schemes and report card marks. A z-score endpoint calculates standardised marks.",
+      "users": ["admin", "teacher"],
+      "status": "built",
+      "source": "backend/src/handlers/exams/zscore.rs"
+    },
+    {
+      "title": "Syllabus topics",
+      "text": "Admins store the syllabus as topics, and teachers track lesson progress against it.",
+      "how": "Topic handlers store the syllabus tree. Review and report handlers cover lesson progress. The design notes describe the full teacher record, and this record does not confirm it.",
+      "users": ["teacher"],
+      "status": "partial",
+      "source": "backend/src/handlers/curriculum_management/topics.rs"
+    },
+    {
+      "title": "Fee categories and structures",
+      "text": "Admins set fee categories and fee structures, and update or remove them.",
+      "how": "Handlers create, read, update and bulk delete fee categories and fee structures.",
+      "users": ["admin"],
+      "status": "built",
+      "source": "backend/src/handlers/resources/fees.rs"
+    },
+    {
+      "title": "Messages",
+      "text": "Staff and guardians send messages in conversations.",
+      "how": "Conversation handlers create threads, send messages and mark them as read.",
+      "users": ["teacher", "guardian"],
+      "status": "built",
+      "source": "backend/src/handlers/messaging/mod.rs"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Sample school data",
+      "text": "A seed program loads a sample school with students, staff and exam data for trying the system."
+    },
+    {
+      "title": "API documentation",
+      "text": "The backend serves OpenAPI documentation for its endpoints."
+    },
+    {
+      "title": "Typed web forms",
+      "text": "Web forms use react-hook-form with zod schemas."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Set up",
+      "text": "The admin sets the academic year, terms, classes and subjects."
+    },
+    {
+      "title": "Enrol",
+      "text": "Students and guardians are added and assigned to classes."
+    },
+    {
+      "title": "Teach",
+      "text": "Teachers mark attendance and plan topics."
+    },
+    {
+      "title": "Assess",
+      "text": "Exam marks are entered, and z-scores are calculated."
+    },
+    {
+      "title": "Communicate",
+      "text": "Staff message guardians and send absence notices."
+    }
+  ],
+  "stack": [
+    "Rust",
+    "Actix Web",
+    "Diesel with SQLite",
+    "TypeScript",
+    "React",
+    "TanStack Start",
+    "Tailwind CSS",
+    "shadcn/ui"
+  ],
+  "limits": [
+    "The web app has no written guide yet.",
+    "AI lesson processing is described in the design notes. This record does not confirm it runs.",
+    "The repo contains a binary SQLite database file in its backend folder."
+  ]
+}

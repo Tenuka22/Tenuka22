@@ -1,0 +1,80 @@
+{
+  "slug": "school-lms-image",
+  "title": "School LMS image (OpenEduCat)",
+  "summary": "A Docker image and compose file that run OpenEduCat 19.0 on Odoo 19.0 for a school's learning stack.",
+  "area": "systems",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/school-lms-image",
+  "live": null,
+  "started": "2026-10",
+  "updated": "2026-10",
+  "commits": 4,
+  "problem": "A school needs OpenEduCat running on Odoo with a database. This repo builds that setup as one image and publishes it.",
+  "contribution": "I wrote the Dockerfile, the compose file and the publish workflow in four commits on 12 October 2026.",
+  "users": [
+    {
+      "id": "it-admin",
+      "name": "IT admin",
+      "goal": "Run the school stack on a server from a published image."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Odoo image with OpenEduCat",
+      "text": "The image runs Odoo 19.0 with the OpenEduCat 19.0 add-ons installed.",
+      "how": "The Dockerfile starts from the official Odoo 19.0 image. It downloads a tarball of the OpenEduCat 19.0 add-ons from a fork and unpacks it into the extra add-ons folder.",
+      "users": ["it-admin"],
+      "status": "built",
+      "source": "Dockerfile"
+    },
+    {
+      "title": "Odoo with PostgreSQL",
+      "text": "The compose file runs Odoo with a PostgreSQL 17 database and keeps the data in volumes.",
+      "how": "A compose file defines the Odoo service on port 8069 and a Postgres service with named volumes.",
+      "users": ["it-admin"],
+      "status": "built",
+      "source": "docker-compose.yml"
+    },
+    {
+      "title": "Automatic image publish",
+      "text": "The image is built and pushed to Docker Hub on each push to main and every week.",
+      "how": "A GitHub Actions workflow builds the image on pushes to main, on a weekly schedule and on manual start. It pushes tags for 19.0, the commit and latest.",
+      "users": ["it-admin"],
+      "status": "built",
+      "source": ".github/workflows/docker-publish.yml"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Image source labels",
+      "text": "The published image carries a label that points to its source repo."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Build",
+      "text": "A push to main starts the workflow, which builds the image."
+    },
+    {
+      "title": "Publish",
+      "text": "The workflow pushes the image to Docker Hub."
+    },
+    {
+      "title": "Run",
+      "text": "The IT admin starts the compose file, and Odoo starts with its database."
+    },
+    {
+      "title": "Open",
+      "text": "Users open Odoo on port 8069."
+    }
+  ],
+  "stack": [
+    "Docker",
+    "Odoo 19.0",
+    "OpenEduCat",
+    "PostgreSQL 17",
+    "GitHub Actions",
+    "Docker Hub"
+  ],
+  "limits": []
+}

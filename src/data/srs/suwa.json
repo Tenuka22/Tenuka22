@@ -1,0 +1,142 @@
+{
+  "slug": "suwa",
+  "title": "Doca",
+  "summary": "Anonymous mental health app where people book sessions with therapists and use wellness tools, with a doctor dashboard.",
+  "area": "web",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/suwa",
+  "live": null,
+  "started": "2026-05",
+  "updated": "2026-07",
+  "commits": 321,
+  "problem": "People who need mental health care often avoid it because of stigma, cost and privacy concerns. The app lets them book care without giving a real name.",
+  "contribution": "I am the only contributor, with 321 commits from May to July 2026, across the mobile app, the server, the landing page and the stress models.",
+  "users": [
+    {
+      "id": "patient",
+      "name": "Patient",
+      "goal": "Book a session with a therapist under an alias"
+    },
+    {
+      "id": "doctor",
+      "name": "Doctor",
+      "goal": "Manage bookings and patient records under aliases"
+    },
+    {
+      "id": "admin",
+      "name": "Admin",
+      "goal": "Approve doctors and review platform activity"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Paid sessions through Stripe",
+      "text": "Patients pay for sessions or a subscription through Stripe.",
+      "how": "The Stripe webhook checks the signature of each event, and when a subscription checkout completes it saves the subscription for that user.",
+      "users": ["patient"],
+      "status": "built",
+      "source": "apps/server/src/webhooks/stripe/index.ts"
+    },
+    {
+      "title": "Stress classification",
+      "text": "The app classifies sensor windows as baseline, amusement or stress.",
+      "how": "A FastAPI service loads three models for 120, 240 and 360 sample windows, and flags stress when the stress probability is at least 0.5.",
+      "users": ["patient"],
+      "status": "built",
+      "source": "apps/stress-predictor-service/main.py"
+    },
+    {
+      "title": "Live stress streaming",
+      "text": "Wearable samples stream to the server over a WebSocket and get scored during a session.",
+      "how": "The server upgrades the connection to a WebSocket RPC handler, stores samples in Redis and saves each prediction.",
+      "users": ["patient"],
+      "status": "built",
+      "source": "apps/server/src/index.ts"
+    },
+    {
+      "title": "Doctor profiles",
+      "text": "Patients browse doctor profiles without using a real name.",
+      "how": "The mobile app has doctor list and profile screens under the patient area.",
+      "users": ["patient"],
+      "status": "partial",
+      "source": "apps/native/app/(patient)/doctors/index.tsx"
+    },
+    {
+      "title": "Booking",
+      "text": "Patients book a session with a doctor.",
+      "how": "The mobile app has a booking screen for each doctor, and the session screens show upcoming appointments.",
+      "users": ["patient"],
+      "status": "partial",
+      "source": "apps/native/app/(patient)/doctors/[doctorId]/booking/index.tsx"
+    },
+    {
+      "title": "Wellness materials",
+      "text": "Patients read wellness materials in the app.",
+      "how": "The mobile app has a materials list and detail screen.",
+      "users": ["patient"],
+      "status": "partial",
+      "source": "apps/native/app/(patient)/materials/index.tsx"
+    },
+    {
+      "title": "Hospital map",
+      "text": "Patients see hospitals on a map.",
+      "how": "A map screen in the mobile app shows hospitals, and a separate scraper collects place data.",
+      "users": ["patient"],
+      "status": "partial",
+      "source": "apps/native/app/(patient)/map/index.tsx"
+    },
+    {
+      "title": "Landing page",
+      "text": "Visitors learn about the service and sign up from a public page.",
+      "how": "The landing page is a separate web app with home, pricing and contact routes.",
+      "users": ["patient", "doctor"],
+      "status": "built",
+      "source": "apps/landing-page/src/routes/index.tsx"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Rate limits",
+      "text": "Requests that could be repeated in bulk are limited."
+    },
+    {
+      "title": "Pinned payment API version",
+      "text": "The Stripe client is pinned to one API version."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Join",
+      "text": "The patient joins the app without a real name."
+    },
+    {
+      "title": "Book",
+      "text": "The patient picks a doctor and books a session."
+    },
+    {
+      "title": "Pay",
+      "text": "The patient pays through Stripe."
+    },
+    {
+      "title": "Stream",
+      "text": "Wearable samples stream to the server during a session."
+    },
+    {
+      "title": "Score",
+      "text": "The stress model scores each window and the result is saved."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "React Native",
+    "Hono",
+    "Stripe",
+    "Python",
+    "TensorFlow",
+    "FastAPI",
+    "Redis"
+  ],
+  "limits": [
+    "The stress predictor needs model files from a separate training app."
+  ]
+}

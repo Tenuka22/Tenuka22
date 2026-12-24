@@ -1,0 +1,109 @@
+{
+  "slug": "horizon",
+  "title": "Horizon",
+  "summary": "A Rust rewrite of Minecraft Java Edition 26.3 with a launcher that signs in with Ely.by. For players and the maintainers of the fork.",
+  "area": "systems",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/horizon",
+  "live": null,
+  "started": "2026-11",
+  "updated": "2026-12",
+  "commits": 47,
+  "problem": "Java Edition needs a JVM and a launcher that most players must set up by hand. Horizon is a Rust client and launcher that starts the game with one click.",
+  "contribution": "In my commits I added Ely.by sign-in, skins and capes, the release mirror fallback, the publish-run workflow and the older-server join fix. Upstream game code is the original project's work, and I did not claim the upstream sync.",
+  "users": [
+    {
+      "id": "player",
+      "name": "Player",
+      "goal": "Sign in, download the game and join a server with one launcher"
+    },
+    {
+      "id": "maintainer",
+      "name": "Maintainer",
+      "goal": "Publish launcher builds from a run and keep CI green"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Sign in with Ely.by",
+      "text": "Sign in with an Ely.by account from the launcher.",
+      "how": "The Ely.by provider in launcher/src/account/elyby.rs and the sign-in form in elyby_form.rs handle the login.",
+      "users": ["player"],
+      "status": "built",
+      "source": "launcher/src/account/elyby.rs"
+    },
+    {
+      "title": "Show Ely.by skins and capes in game",
+      "text": "Load the player's skin and cape in the game.",
+      "how": "skins.rs in the render crate loads skins and capes, and remote.rs in the client uses them for other players.",
+      "users": ["player"],
+      "status": "built",
+      "source": "crates/horizon-client-render/src/skins.rs"
+    },
+    {
+      "title": "Download game files like a launcher",
+      "text": "Fetch the game files for a chosen version into the launcher folder.",
+      "how": "backend.rs in the launcher downloads the files for the version the player picks.",
+      "users": ["player"],
+      "status": "built",
+      "source": "launcher/src/backend.rs"
+    },
+    {
+      "title": "Fall back to a mirror for releases",
+      "text": "Read release data from a mirror when GitHub returns a 404.",
+      "how": "backend.rs switches to the release mirror on a 404, and horizon-addresses holds the addresses it uses.",
+      "users": ["player"],
+      "status": "built",
+      "source": "crates/horizon-addresses/src/lib.rs"
+    },
+    {
+      "title": "Join older servers",
+      "text": "Connect to servers that run older protocol versions.",
+      "how": "net.rs sets the join path for older servers, and an environment switch can turn it off.",
+      "users": ["player"],
+      "status": "built",
+      "source": "crates/horizon-client/src/net.rs"
+    },
+    {
+      "title": "Publish a launcher run as a release",
+      "text": "Turn the builds from one workflow run into a release.",
+      "how": "publish-run.yml publishes the builds from a single run as an unsigned release.",
+      "users": ["maintainer"],
+      "status": "built",
+      "source": ".github/workflows/publish-run.yml"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Checked against vanilla",
+      "text": "Behaviour is compared with vanilla Java Edition in 281 differential harnesses."
+    },
+    {
+      "title": "Separate build workflows",
+      "text": "The launcher and the Ely.by build run in their own CI workflows."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Sign in",
+      "text": "The player signs in with an Ely.by account in the launcher."
+    },
+    {
+      "title": "Download the game",
+      "text": "The launcher fetches the chosen version, using the mirror when needed."
+    },
+    {
+      "title": "Join a server",
+      "text": "The client connects, including to older servers."
+    },
+    {
+      "title": "Show skin and cape",
+      "text": "Other players see the skin and cape the account uses."
+    }
+  ],
+  "stack": ["Rust", "GitHub Actions", "Ely.by sign-in", "differential testing"],
+  "limits": [
+    "Parity with vanilla is checked by 281 harnesses, so untested behaviour is not covered.",
+    "Ely.by sign-in and skins need the Ely.by service to be reachable."
+  ]
+}

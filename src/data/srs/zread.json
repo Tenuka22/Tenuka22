@@ -1,0 +1,107 @@
+{
+  "slug": "zread",
+  "title": "Zread",
+  "summary": "A PDF speed reader that shows a few words at a time, for people who want to read long documents faster.",
+  "area": "education",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/zread",
+  "live": null,
+  "started": "2026-04",
+  "updated": "2026-04",
+  "commits": 7,
+  "problem": "Reading long documents at a normal pace is slow, and readers often lose their place. Zread shows text in small chunks and saves where the reader stopped.",
+  "contribution": "I built the PDF reader, the library and the database tables on top of a starter project, in seven commits from 17 to 23 April 2026.",
+  "users": [
+    {
+      "id": "reader",
+      "name": "Reader",
+      "goal": "Read a PDF at a set speed, a few words at a time."
+    },
+    {
+      "id": "collector",
+      "name": "Library user",
+      "goal": "Keep PDFs in one place and return to them later."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Add a PDF",
+      "text": "A reader must be able to add a PDF and get its text.",
+      "how": "The app sends the file as base64 to the server, which extracts the text with unpdf. The server hashes the first 10,000 characters of the data to spot a PDF it already has.",
+      "users": ["reader", "collector"],
+      "status": "built",
+      "source": "packages/api/src/routers/index.ts"
+    },
+    {
+      "title": "Split text into words and pages",
+      "text": "Extracted text must be split into words, grouped into pages.",
+      "how": "The text is split into words, and each page holds 500 words.",
+      "users": ["reader"],
+      "status": "built",
+      "source": "apps/native/lib/pdf-extractor.ts"
+    },
+    {
+      "title": "Show a few words at a time",
+      "text": "The reader must show one to five words at a time, with the focus point fixed.",
+      "how": "Each word is split at its optimal recognition point, so the eye stays on one spot. The reader shows the chunk for the current position.",
+      "users": ["reader"],
+      "status": "built",
+      "source": "apps/native/lib/pdf-extractor.ts"
+    },
+    {
+      "title": "Play, pause and move",
+      "text": "The reader must play, pause, seek and step through the text at a set speed.",
+      "how": "A reader hook keeps the speed between 100 and 1000 words per minute, with a default of 300, and moves through the words on a timer.",
+      "users": ["reader"],
+      "status": "built",
+      "source": "apps/native/hooks/use-word-reader.ts"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Code standard",
+      "text": "The repo follows the lint and format rules described in its agent notes."
+    },
+    {
+      "title": "Shared types",
+      "text": "The app and the server share API types through one package."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Add",
+      "text": "The reader picks a PDF in the app."
+    },
+    {
+      "title": "Extract",
+      "text": "The server reads the text and stores the PDF."
+    },
+    {
+      "title": "Split",
+      "text": "The text is cut into words and grouped into pages."
+    },
+    {
+      "title": "Read",
+      "text": "The reader shows a few words at a time at the chosen speed."
+    },
+    {
+      "title": "Save",
+      "text": "The place is saved every 5 seconds and when the reader leaves."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "Expo",
+    "React Native",
+    "Hono",
+    "oRPC",
+    "Drizzle ORM",
+    "SQLite",
+    "Clerk"
+  ],
+  "limits": [
+    "Saved progress always reports a total word count of 0.",
+    "Uploads send the whole PDF in one request, so large files may be slow.",
+    "Only one test file exists in the repo."
+  ]
+}

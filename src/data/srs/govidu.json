@@ -1,0 +1,113 @@
+{
+  "slug": "govidu",
+  "title": "Video Editor Portfolio Site",
+  "summary": "Portfolio site for a video editor, with project pages, a services list and a contact form that stores inquiries.",
+  "area": "web",
+  "private": true,
+  "repo": null,
+  "live": null,
+  "started": "2026-03",
+  "updated": "2026-12",
+  "commits": 174,
+  "problem": "A freelance video editor needs a public portfolio and a simple way for clients to send project inquiries, without a login or admin area.",
+  "contribution": "I built the portfolio and contact flow in 174 commits from March to December 2026. The repo's history begins with an earlier site for the same studio, and the portfolio was rebuilt in December 2026.",
+  "users": [
+    {
+      "id": "visitor",
+      "name": "Visitor",
+      "goal": "See the work and send a project inquiry"
+    },
+    {
+      "id": "owner",
+      "name": "Site owner",
+      "goal": "Update projects and services and read inquiries"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Portfolio projects",
+      "text": "Visitors see a list of published projects and open each project page.",
+      "how": "The projects router returns only published items, sorted by a sort order, and returns one project by its slug.",
+      "users": ["visitor"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Services list",
+      "text": "Visitors see the services offered.",
+      "how": "The services router returns the list in sort order.",
+      "users": ["visitor"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Project inquiry form",
+      "text": "Visitors send a name, email, project type and message.",
+      "how": "The inquiry procedure checks the name, email and message length before it stores the row.",
+      "users": ["visitor"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Protection from spam",
+      "text": "The contact form must limit repeated and automated messages.",
+      "how": "The server limits how often one visitor can send an inquiry.",
+      "users": ["visitor"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Built-in site content",
+      "text": "A new site fills itself with the first projects and services.",
+      "how": "Built-in projects and services are loaded into the database and kept in sync.",
+      "users": ["owner"],
+      "status": "built",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Input limits",
+      "text": "The contact form checks name, email, project type and message length before saving."
+    },
+    {
+      "title": "Unit tests for the API",
+      "text": "The API package has unit tests that run in CI before deploy."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Browse work",
+      "text": "The visitor opens the home or work page."
+    },
+    {
+      "title": "Open a project",
+      "text": "The visitor opens a project page with its details."
+    },
+    {
+      "title": "Read services",
+      "text": "The visitor reads the services list."
+    },
+    {
+      "title": "Send inquiry",
+      "text": "The visitor sends an inquiry through the contact form."
+    },
+    {
+      "title": "Read inquiries",
+      "text": "The owner reads the stored inquiries in the database."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "TanStack Start",
+    "Hono",
+    "oRPC",
+    "Drizzle ORM",
+    "Cloudflare D1",
+    "Tailwind CSS",
+    "Bun"
+  ],
+  "limits": [
+    "There is no inbox screen, and content changes need a code change and redeploy."
+  ]
+}

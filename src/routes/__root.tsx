@@ -1,68 +1,63 @@
-import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
-import { ReactLenis } from "lenis/react";
+import fontUrl from "@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url";
+import {
+  HeadContent,
+  Link,
+  Scripts,
+  createRootRoute,
+} from "@tanstack/react-router";
 
-import { NavFooter } from "@/components/navigation-footer";
-import { SiteNav } from "@/components/site-nav";
+import { SiteHeader } from "@/components/site-header";
+import { THEME_SCRIPT } from "@/lib/theme";
 
 import appCss from "../styles.css?url";
 
-const SITE_URL = "https://tenukaomaljith.dev";
-const SITE_TITLE = "Tenuka Omaljith — Website Developer & Systems Engineer";
-const SITE_DESCRIPTION =
-  "Portfolio of Tenuka Omaljith: website development, systems engineering and backend architecture. Storefronts, admissions platforms and a statically typed language compiler.";
-
 const RootDocument = ({ children }: { children: React.ReactNode }) => (
-  <html lang="en">
+  <html lang="en" suppressHydrationWarning>
     <head>
       <HeadContent />
     </head>
     <body>
-      <ReactLenis root options={{ duration: 1.2 }}>
-        <SiteNav />
-        {children}
-        {/*<TanStackDevtools
-          config={{
-            position: "bottom-right",
-          }}
-          plugins={[
-            {
-              name: "Tanstack Router",
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-          ]}
-        />*/}
-        <NavFooter />
-      </ReactLenis>
+      <a
+        href="#main"
+        className="bg-page text-ink sr-only z-10 p-3 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        Skip to content
+      </a>
+      <SiteHeader />
+      {children}
       <Scripts />
     </body>
   </html>
+);
+
+const NotFound = () => (
+  <main id="main" className="shell py-24">
+    <h1 className="text-4xl font-bold">This page does not exist</h1>
+    <p className="mt-4">
+      <Link to="/" className="link">
+        See all projects
+      </Link>
+    </p>
+  </main>
 );
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      {
-        name: "viewport",
-        content: "width=device-width, initial-scale=1",
-      },
-      { title: SITE_TITLE },
-      { name: "description", content: SITE_DESCRIPTION },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: "Tenuka Omaljith" },
-      { name: "theme-color", content: "#0b0b0d" },
+      { name: "theme-color", content: "#ffd43b" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: SITE_URL },
-      { property: "og:title", content: SITE_TITLE },
-      { property: "og:description", content: SITE_DESCRIPTION },
-      { property: "og:image", content: `${SITE_URL}/og-image.png` },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: SITE_TITLE },
-      { name: "twitter:description", content: SITE_DESCRIPTION },
-      { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
     ],
     links: [
+      {
+        rel: "preload",
+        href: fontUrl,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       {
@@ -76,14 +71,9 @@ export const Route = createRootRoute({
         sizes: "180x180",
       },
       { rel: "manifest", href: "/manifest.json" },
-      { rel: "canonical", href: SITE_URL },
     ],
+    scripts: [{ children: THEME_SCRIPT }],
   }),
-  notFoundComponent: () => (
-    <main className="container mx-auto p-4 pt-16">
-      <h1>404</h1>
-      <p>The requested page could not be found.</p>
-    </main>
-  ),
+  notFoundComponent: NotFound,
   shellComponent: RootDocument,
 });

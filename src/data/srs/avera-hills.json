@@ -1,0 +1,142 @@
+{
+  "slug": "avera-hills",
+  "title": "Avera Hills",
+  "summary": "Booking site for villas in Unawatuna, Sri Lanka, with an admin area for listings, calendars, reviews and the blog.",
+  "area": "hospitality",
+  "private": true,
+  "repo": null,
+  "live": "https://avera-hills-unawatuna.vercel.app",
+  "started": "2024-12",
+  "updated": "2026-04",
+  "commits": 117,
+  "problem": "Guests need to see villas, check dates and pay online. The owner needs one place to manage listings, calendars, reviews and content.",
+  "contribution": "I redesigned the home page in 2026, added the guest reviews section, the property map, and iCal calendar sync, and fixed duplicate bookings and unpaid holds. Another contributor made 180 of the repo's commits.",
+  "users": [
+    {
+      "id": "guest",
+      "name": "Guest",
+      "goal": "Find a villa, check dates and pay for a stay."
+    },
+    {
+      "id": "admin",
+      "name": "Property manager",
+      "goal": "Manage listings, bookings, reviews and blog posts."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Manage villa listings",
+      "text": "Admins create and update villa listings with photos, amenities, house rules and pricing.",
+      "how": "Property records hold location, rooms, amenities, rules and a starting price. Images are uploaded and attached to the listing.",
+      "users": ["admin"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Book dates for a stay",
+      "text": "Guests check availability for chosen dates and create a booking.",
+      "how": "Availability and prices are stored per room. A booking is created before payment is taken.",
+      "users": ["guest"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Pay for a booking online",
+      "text": "Guests pay for a booking through a hosted checkout page.",
+      "how": "A checkout session is opened for each booking. Payment events from the provider update the booking.",
+      "users": ["guest"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Release unpaid holds",
+      "text": "Dates held by a booking that is never paid are released again.",
+      "how": "A scheduled job clears unpaid holds.",
+      "users": ["admin"],
+      "status": "partial",
+      "source": null
+    },
+    {
+      "title": "Sync room calendars",
+      "text": "Room calendars are read from iCal feeds so that bookings stay in step with other calendars.",
+      "how": "An internal action reads feeds and writes events as bookings. A later change stops duplicate bookings from being created.",
+      "users": ["admin"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Guest reviews",
+      "text": "Guests read and leave reviews for properties and rooms.",
+      "how": "Reviews are stored per property and room. The home page shows aggregate stats and the top reviews.",
+      "users": ["guest"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Publish blog posts",
+      "text": "Admins write blog posts with images and category filters.",
+      "how": "Posts are created and edited through the admin area, and the public blog lists them by category.",
+      "users": ["admin", "guest"],
+      "status": "built",
+      "source": null
+    },
+    {
+      "title": "Draft descriptions with AI",
+      "text": "The admin can get a generated property description and category tags.",
+      "how": "A helper calls an AI service to draft text for a listing.",
+      "users": ["admin"],
+      "status": "partial",
+      "source": null
+    }
+  ],
+  "quality": [
+    {
+      "title": "Typed data",
+      "text": "Data is checked against typed validators before it is stored."
+    },
+    {
+      "title": "Light and dark themes",
+      "text": "The site has a theme switch in the navigation."
+    },
+    {
+      "title": "Error monitoring",
+      "text": "Errors from the web app are sent to a monitoring service."
+    }
+  ],
+  "flow": [
+    {
+      "title": "List",
+      "text": "An admin adds a villa with rooms, photos and rules."
+    },
+    {
+      "title": "Search",
+      "text": "A guest picks dates and sees available rooms."
+    },
+    {
+      "title": "Hold",
+      "text": "A booking holds the dates for the guest."
+    },
+    {
+      "title": "Pay",
+      "text": "The guest pays through a hosted checkout page."
+    },
+    {
+      "title": "Confirm",
+      "text": "The payment confirms the booking and blocks the dates."
+    },
+    {
+      "title": "Sync",
+      "text": "Calendar feeds keep the dates in step with other calendars."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "Next.js",
+    "React",
+    "Convex",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "Bun"
+  ],
+  "limits": ["AI drafts need a person to check them before they are published."]
+}

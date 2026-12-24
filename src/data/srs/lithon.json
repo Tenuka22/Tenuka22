@@ -1,0 +1,118 @@
+{
+  "slug": "lithon",
+  "title": "Lithon",
+  "summary": "A typed, Python-style language with native execution, and a docs site whose examples are checked by CI. For developers learning it.",
+  "area": "systems",
+  "private": false,
+  "repo": "https://github.com/Tenuka22/Lithon",
+  "live": "https://project-lithon.github.io/Lithon/",
+  "started": "2026-09",
+  "updated": "2026-10",
+  "commits": 21,
+  "problem": "Python is easy to write but slow to run. Lithon compiles typed Python-style code to native machine code, so scripts run faster without a separate build step.",
+  "contribution": "I rebuilt the docs site and added its example checks and search, recorded benchmark runs, and wrote the bench_vid_maker tool. The compiler and JIT are upstream Project-Lithon work that I did not write.",
+  "users": [
+    {
+      "id": "developer",
+      "name": "Developer",
+      "goal": "Run typed Python-style scripts quickly from the command line"
+    },
+    {
+      "id": "reader",
+      "name": "Reader",
+      "goal": "Learn the language from docs whose examples match the real compiler"
+    },
+    {
+      "id": "maintainer",
+      "name": "Maintainer",
+      "goal": "Record benchmark runs and turn them into an honest comparison video"
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Run a script from the command line",
+      "text": "The lithon command runs a .lio script and can check types strictly, interpret it, or print its IR.",
+      "how": "cli.py takes the script path and the flags --strict, --interp, --ir and --verbose.",
+      "users": ["developer"],
+      "status": "built",
+      "source": "cli.py"
+    },
+    {
+      "title": "Compile hot code to native x86-64",
+      "text": "Compile functions and modules to x86-64 machine code at run time.",
+      "how": "The JIT compiles functions and modules and checks CPU features before it emits code. Tests cover loops, branches and calls.",
+      "users": ["developer"],
+      "status": "partial",
+      "source": "src/jit/compile_function.h"
+    },
+    {
+      "title": "Check docs examples against the compiler",
+      "text": "Every example on the docs site compiles with the real frontend and must match its stored output.",
+      "how": "verify-docs.ts runs in the docs job of ci.yml, and the job fails when an example drifts.",
+      "users": ["reader"],
+      "status": "built",
+      "source": "web/scripts/verify-docs.ts"
+    },
+    {
+      "title": "Publish the docs site",
+      "text": "The docs site is built as static pages and published to GitHub Pages on every change to web/.",
+      "how": "deploy.yml installs Bun, builds the TanStack Start app in web/ and generates robots.txt and the sitemap.",
+      "users": ["reader"],
+      "status": "built",
+      "source": "web/package.json"
+    },
+    {
+      "title": "Build a timed comparison video",
+      "text": "Run a CPython and Lithon benchmark side by side and render the run as a video with timings.",
+      "how": "Each task starts at the same instant. Wall time comes from perf_counter and CPU time from psutil. Long runs are sped up to about 10 seconds.",
+      "users": ["maintainer"],
+      "status": "built",
+      "source": "bench_vid_maker/src/bench_vid_maker/cli.py"
+    },
+    {
+      "title": "Run benchmark configs in batch",
+      "text": "Run every benchmark config in a folder and write one video for each.",
+      "how": "batch.py loops over the TOML configs in bench_vid_maker/configs and calls the same runner for each one.",
+      "users": ["maintainer"],
+      "status": "built",
+      "source": "bench_vid_maker/src/bench_vid_maker/batch.py"
+    }
+  ],
+  "quality": [
+    {
+      "title": "Docs checked in CI",
+      "text": "CI compiles every docs example and fails the build when output differs from the stored result."
+    },
+    {
+      "title": "Generated IR kept in sync",
+      "text": "CI regenerates the IR files and fails when the committed copies differ from the compiler output."
+    },
+    {
+      "title": "Timing taken from the clock",
+      "text": "Benchmark times come from perf_counter and psutil, and the UI polls every 50 ms without changing the numbers."
+    }
+  ],
+  "flow": [
+    {
+      "title": "Write a script",
+      "text": "The developer writes a .lio file with type annotations."
+    },
+    {
+      "title": "Check and compile",
+      "text": "The CLI runs the frontend and compiles hot code with the JIT."
+    },
+    {
+      "title": "Run and time",
+      "text": "The program runs, and the benchmark tool records wall time and CPU use."
+    },
+    {
+      "title": "Publish the result",
+      "text": "The docs site and benchmark video are built and published from the same repo."
+    }
+  ],
+  "stack": ["C++", "Python", "TypeScript", "Bun", "uv", "GitHub Actions"],
+  "limits": [
+    "The language and JIT are experimental, so not every program runs natively.",
+    "The benchmark numbers in the repo come from WSL on one machine."
+  ]
+}
