@@ -20,10 +20,12 @@ const config = defineConfig({
     // the CDN serves plain HTML and no request waits on a server function.
     tanstackStart({
       // The crawler lists in-page nav links as pages; keep them out of the sitemap.
-      pages: ["projects", "index", "about", "contact"].map((hash) => ({
-        path: `/#${hash}`,
-        sitemap: { exclude: true },
-      })),
+      pages: ["home", "about", "projects", "index", "skills", "contact"].map(
+        (hash) => ({
+          path: `/#${hash}`,
+          sitemap: { exclude: true },
+        })
+      ),
       prerender: {
         enabled: true,
         crawlLinks: true,

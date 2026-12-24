@@ -1,25 +1,17 @@
 import type { Project } from "@/data/projects";
 
-export const ProjectShot = ({
-  project,
-  sizes,
-  priority = false,
-}: {
-  project: Project;
-  sizes: string;
-  priority?: boolean;
-}) => (
+/** The screenshot at the top of a spec page; morphs from the home page card. */
+export const ProjectShot = ({ project }: { project: Project }) => (
   <img
     src={project.image}
     srcSet={`${project.image.replace(".webp", "-640.webp")} 640w, ${project.image} 1280w`}
-    sizes={sizes}
+    sizes="(min-width: 64rem) 58rem, 90vw"
     alt={`${project.title} home page`}
     width={1280}
     height={512}
-    loading={priority ? "eager" : "lazy"}
-    fetchPriority={priority ? "high" : "auto"}
+    fetchPriority="high"
     decoding="async"
     style={{ viewTransitionName: `shot-${project.slug}` }}
-    className="border-line aspect-[5/2] w-full rounded-md border object-cover object-top"
+    className="border-border aspect-[5/2] w-full rounded-2xl border object-cover object-top"
   />
 );

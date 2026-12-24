@@ -2,7 +2,7 @@
 
 Personal portfolio site for **Tenuka Omaljith** — website developer, systems engineer, backend architect.
 
-Stack: TanStack Start (React 19, file-based routing) on Vite, Tailwind v4. Every page is prerendered to static HTML at build time and served from Vercel's CDN.
+Stack: TanStack Start (React 19, file-based routing) on Vite, Tailwind v4, Motion, Lenis. Every page is prerendered to static HTML at build time and served from Vercel's CDN.
 
 ---
 
@@ -51,7 +51,7 @@ src/
   data/srs/*.json     one spec per project (the source of truth)
   data/srs.ts         spec types and loader
   data/projects.ts    live sites: screenshot, link and story
-  components/         header, live sites, project index, spec widgets
+  components/         nav, sections/, motion/, project index, spec widgets
   routes/             __root.tsx, index.tsx, work.$slug.tsx (spec page)
   styles.css          design tokens, light + dark
 ```
@@ -88,7 +88,7 @@ If you change `TRACE_SIZE`, `SIMPLIFY_TOLERANCE` or `THRESHOLD` at the top of th
 
 ### Colour
 
-The mark is white-on-near-black (`#0b0b0d` tile, `#f4f4f5` stroke), so the favicon holds up on both light and dark browser chrome. The site theme follows `prefers-color-scheme` with a manual override. Yellow (`--marker`) has one job inside a page: it shows what is selected.
+The mark is white-on-near-black (`#0b0b0d` tile, `#f4f4f5` stroke), so the favicon holds up on both light and dark browser chrome. The site theme is light unless the visitor picked dark. The moving grid (`.drift-grid`) animates only `transform`; keep blur off anything that sits over it, or scrolling lags.
 
 ---
 

@@ -1,25 +1,15 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 
+import { Reveal } from "@/components/motion/reveal";
+import { TiltCard } from "@/components/motion/tilt-card";
 import { ProjectShot } from "@/components/project-shot";
+import { SrsCard } from "@/components/srs-card";
 import { SrsFlow } from "@/components/srs-flow";
 import { SrsRequirements } from "@/components/srs-requirements";
 import { PROJECTS } from "@/data/projects";
-import { loadSrs } from "@/data/srs";
+import { AREAS, loadSrs } from "@/data/srs";
 import type { Srs } from "@/data/srs";
 import { formatMonth, pageHead } from "@/lib/site";
-
-const Section = ({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) => (
-  <section className="border-line grid gap-x-16 gap-y-6 border-t py-12 md:grid-cols-[1fr_2.4fr] lg:py-16">
-    <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
-    <div>{children}</div>
-  </section>
-);
 
 const Fact = ({
   term,
@@ -28,59 +18,64 @@ const Fact = ({
   term: string;
   children: React.ReactNode;
 }) => (
-  <div className="min-w-0">
-    <dt className="text-sm">{term}</dt>
-    <dd className="mt-0.5 font-semibold wrap-anywhere">{children}</dd>
+  <div className="border-border bg-background/85 min-w-0 rounded-2xl border px-4 py-3">
+    <dt className="text-muted-foreground text-xs">{term}</dt>
+    <dd className="mt-1 text-sm font-medium wrap-anywhere">{children}</dd>
   </div>
 );
 
-const Masthead = ({ srs }: { srs: Srs }) => {
+const Intro = ({ srs }: { srs: Srs }) => {
   const started = formatMonth(srs.started);
   const updated = formatMonth(srs.updated);
 
   return (
-    <div className="bg-marker text-on-marker">
-      <div className="shell pt-8 pb-12 lg:pt-14 lg:pb-16">
-        <h1 className="max-w-[18ch] text-[clamp(2.5rem,6.4vw,5rem)] leading-none font-extrabold tracking-[-0.03em] break-words">
-          {srs.title}
-        </h1>
-        <p className="mt-5 max-w-[52ch] text-lg leading-relaxed sm:text-xl">
-          {srs.summary}
-        </p>
-        <dl className="mt-9 grid grid-cols-2 gap-x-10 gap-y-5 md:flex md:flex-wrap">
-          <Fact term="Worked on">
-            {started === updated ? started : `${started} to ${updated}`}
+    <Reveal className="flex flex-col gap-5">
+      <p className="text-muted-foreground flex items-center gap-2 text-sm">
+        <Link to="/" hash="index" className="link">
+          All projects
+        </Link>
+        <span aria-hidden>/</span>
+        {AREAS[srs.area]}
+      </p>
+      <h1 className="text-3xl leading-tight font-medium tracking-[-0.06em] wrap-break-word sm:text-5xl">
+        {srs.title}
+      </h1>
+      <p className="text-muted-foreground max-w-2xl text-sm leading-relaxed sm:text-base">
+        {srs.summary}
+      </p>
+      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Fact term="Worked on">
+          {started === updated ? started : `${started} to ${updated}`}
+        </Fact>
+        <Fact term="My commits">{srs.commits}</Fact>
+        <Fact term="Code">
+          {srs.repo ? (
+            <a
+              href={srs.repo}
+              target="_blank"
+              rel="noreferrer"
+              className="link"
+            >
+              GitHub
+            </a>
+          ) : (
+            "Private"
+          )}
+        </Fact>
+        {srs.live ? (
+          <Fact term="Site">
+            <a
+              href={srs.live}
+              target="_blank"
+              rel="noreferrer"
+              className="link"
+            >
+              {new URL(srs.live).hostname}
+            </a>
           </Fact>
-          <Fact term="My commits">{srs.commits}</Fact>
-          <Fact term="Code">
-            {srs.repo ? (
-              <a
-                href={srs.repo}
-                target="_blank"
-                rel="noreferrer"
-                className="link"
-              >
-                Read it on GitHub
-              </a>
-            ) : (
-              "Private"
-            )}
-          </Fact>
-          {srs.live ? (
-            <Fact term="Site">
-              <a
-                href={srs.live}
-                target="_blank"
-                rel="noreferrer"
-                className="link"
-              >
-                {new URL(srs.live).hostname}
-              </a>
-            </Fact>
-          ) : null}
-        </dl>
-      </div>
-    </div>
+        ) : null}
+      </dl>
+    </Reveal>
   );
 };
 
@@ -89,75 +84,80 @@ const SrsPage = () => {
   const project = PROJECTS.find(({ slug }) => slug === srs.slug);
 
   return (
-    <main id="main">
-      <Masthead srs={srs} />
-      <div className="shell pb-16">
-        {project ? (
-          <div className="py-10 lg:py-14">
-            <ProjectShot
-              project={project}
-              sizes="(min-width: 76rem) 70rem, 92vw"
-              priority
-            />
-          </div>
-        ) : null}
+    <main
+      id="main"
+      className="relative z-10 mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 pt-32 pb-40 sm:px-12"
+    >
+      <Intro key={`intro-${srs.slug}`} srs={srs} />
 
-        <div className={project ? undefined : "-mt-px"}>
-          <Section title="Why it exists">
-            <div className="max-w-[64ch] space-y-5 text-lg leading-relaxed">
-              <p>{srs.problem}</p>
-              {project ? <p>{project.story}</p> : null}
-            </div>
-          </Section>
+      {project ? (
+        <TiltCard className="my-2 shadow-lg" max={5}>
+          <ProjectShot project={project} />
+        </TiltCard>
+      ) : null}
 
-          {/* Keyed so a role picked on one project never leaks into the next. */}
-          <SrsRequirements key={`requirements-${srs.slug}`} srs={srs} />
-
-          {srs.flow.length > 0 ? (
-            <Section title="How one job runs through it">
-              <SrsFlow key={`flow-${srs.slug}`} steps={srs.flow} />
-            </Section>
-          ) : null}
-
-          {srs.quality.length > 0 ? (
-            <Section title="Quality rules">
-              <dl className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
-                {srs.quality.map(({ title, text }) => (
-                  <div key={title}>
-                    <dt className="font-bold">{title}</dt>
-                    <dd className="mt-1 leading-relaxed">{text}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Section>
-          ) : null}
-
-          <Section title="What I did">
-            <p className="max-w-[64ch] text-lg leading-relaxed">
-              {srs.contribution}
-            </p>
-            <p className="text-soft mt-4 leading-relaxed">
-              Built with {srs.stack.join(", ")}.
-            </p>
-          </Section>
-
-          {srs.limits.length > 0 ? (
-            <Section title="Known limits">
-              <ul className="max-w-[64ch] list-disc space-y-3 pl-5 leading-relaxed">
-                {srs.limits.map((limit) => (
-                  <li key={limit}>{limit}</li>
-                ))}
-              </ul>
-            </Section>
-          ) : null}
+      <SrsCard title="Why it exists">
+        <div className="text-muted-foreground max-w-3xl space-y-4">
+          <p className="text-foreground">{srs.problem}</p>
+          {project ? <p>{project.story}</p> : null}
         </div>
+      </SrsCard>
 
-        <p className="border-line border-t pt-10 text-lg font-semibold">
-          <Link to="/" hash="index" className="link">
-            Back to all projects
-          </Link>
-        </p>
+      {/* Keyed so a role picked on one project never leaks into the next. */}
+      <SrsRequirements key={`requirements-${srs.slug}`} srs={srs} />
+
+      {srs.flow.length > 0 ? (
+        <SrsCard title="How one job runs through it">
+          <SrsFlow key={`flow-${srs.slug}`} steps={srs.flow} />
+        </SrsCard>
+      ) : null}
+
+      <div className="grid gap-6 md:grid-cols-2">
+        <SrsCard title="What I did">
+          <p className="text-muted-foreground">{srs.contribution}</p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {srs.stack.map((tool) => (
+              <li
+                key={tool}
+                className="border-border text-muted-foreground rounded-full border px-2.5 py-1 text-xs"
+              >
+                {tool}
+              </li>
+            ))}
+          </ul>
+        </SrsCard>
+
+        {srs.quality.length > 0 ? (
+          <SrsCard title="Quality rules">
+            <dl className="space-y-4">
+              {srs.quality.map(({ title, text }) => (
+                <div key={title}>
+                  <dt className="text-sm font-medium">{title}</dt>
+                  <dd className="text-muted-foreground mt-0.5 text-sm">
+                    {text}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </SrsCard>
+        ) : null}
       </div>
+
+      {srs.limits.length > 0 ? (
+        <SrsCard title="Known limits">
+          <ul className="text-muted-foreground max-w-3xl list-disc space-y-2 pl-5">
+            {srs.limits.map((limit) => (
+              <li key={limit}>{limit}</li>
+            ))}
+          </ul>
+        </SrsCard>
+      ) : null}
+
+      <p className="pt-4 text-sm">
+        <Link to="/" hash="index" className="link font-medium">
+          Back to all projects
+        </Link>
+      </p>
     </main>
   );
 };

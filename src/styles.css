@@ -1,127 +1,254 @@
 @import "tailwindcss";
-@import "@fontsource-variable/schibsted-grotesk";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist-mono";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
-  --color-page: var(--page);
-  --color-wash: var(--wash);
-  --color-ink: var(--ink);
-  --color-soft: var(--soft);
-  --color-line: var(--line);
-  --color-marker: var(--marker);
-  --color-on-marker: var(--on-marker);
+  --font-heading: var(--font-mono);
+  --font-mono: "Geist Mono Variable", monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* The marker yellow has one job inside the page: it shows what is selected. */
 :root {
-  color-scheme: light;
-  --page: #ffffff;
-  --wash: #f2f3f4;
-  --ink: #1a1b1e;
-  --soft: #5a5d64;
-  --line: #d6d8dc;
-  --marker: #ffd43b;
-  --on-marker: #1a1b1e;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
 }
 
 .dark {
-  color-scheme: dark;
-  --page: #1e1f22;
-  --wash: #292b2f;
-  --ink: #f3f3f1;
-  --soft: #b0b3b9;
-  --line: #44474d;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
 }
-
 @layer base {
-  html {
-    scroll-padding-top: 1.5rem;
+  * {
+    @apply border-border outline-ring/50;
   }
-
   body {
-    @apply bg-page text-ink font-sans antialiased;
+    scrollbar-gutter: stable;
+    @apply bg-background text-foreground;
+    overflow-x: clip;
   }
-
-  h1,
-  h2,
-  h3 {
-    text-wrap: balance;
-  }
-
-  p,
-  li {
-    text-wrap: pretty;
-  }
-
   button:not(:disabled),
-  summary {
+  [role="button"]:not(:disabled) {
     cursor: pointer;
   }
-
-  :focus-visible {
-    outline: 3px solid currentColor;
-    outline-offset: 3px;
-  }
-
-  ::selection {
-    background: var(--marker);
-    color: var(--on-marker);
+  html {
+    @apply font-mono;
+    overflow-x: clip;
   }
 }
 
-@utility shell {
-  width: 100%;
-  max-width: 76rem;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3rem);
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+.animate-marquee {
+  animation: marquee linear infinite;
+}
+
+.animate-marquee-vertical {
+  animation: marquee-vertical linear infinite;
+}
+
+/* The drifting lattice behind every page. Only `transform` animates, so the
+   compositor moves it without repainting. */
+.drift-grid {
+  --cell: 50px;
+  --grid-line: #ccc;
+  position: fixed;
+  inset: 0 calc(var(--cell) * -1) calc(var(--cell) * -1) 0;
+  z-index: -10;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  animation: drift-grid 2.8s linear infinite;
+}
+
+.dark .drift-grid {
+  --grid-line: #333;
+}
+
+@keyframes drift-grid {
+  to {
+    transform: translate3d(calc(var(--cell) * -1), calc(var(--cell) * -1), 0);
+  }
 }
 
 @utility link {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  transition: text-decoration-thickness 120ms;
+  text-decoration-color: var(--muted-foreground);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 150ms;
 
   &:hover {
-    text-decoration-thickness: 3px;
+    text-decoration-color: currentColor;
   }
 }
 
-/* A highlighter stroke drawn left to right when `data-marked` turns true. */
+/* A marker stroke drawn left to right when `data-marked` turns true. */
 @utility marker-stroke {
-  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 0 / 0
+  background: linear-gradient(var(--primary), var(--primary)) no-repeat 0 0 / 0
     100%;
   box-decoration-break: clone;
-  padding-inline: 0.2em;
-  margin-inline: -0.2em;
+  padding-inline: 0.35em;
+  margin-inline: -0.35em;
+  border-radius: 0.3em;
   transition:
-    background-size 280ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    color 120ms;
+    background-size 320ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 160ms;
 
   [data-marked="true"] & {
     background-size: 100% 100%;
-    color: var(--on-marker);
+    color: var(--primary-foreground);
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
+/* Spec requirements slide open where the browser supports it. */
+.srs-details {
+  interpolate-size: allow-keywords;
+
+  &::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 280ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      content-visibility 280ms allow-discrete;
   }
 
-  ::view-transition-group(*) {
-    animation-duration: 260ms;
+  &[open]::details-content {
+    block-size: auto;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
+  .drift-grid,
+  .animate-marquee,
+  .animate-marquee-vertical {
+    animation: none;
+  }
+
+  .marker-stroke,
+  .srs-details::details-content {
+    transition: none;
+  }
+
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
-    transition: none !important;
   }
 }

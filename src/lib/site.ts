@@ -1,16 +1,4 @@
 export const SITE_URL = "https://tenu22.dev";
-export const EMAIL = "tenukaomaljith2009@gmail.com";
-
-export const PROFILES = [
-  { label: "GitHub", href: "https://github.com/Tenuka22" },
-  {
-    label: "LinkedIn",
-    href: "https://linkedin.com/in/tenuka-omaljith-31b61538a",
-  },
-  { label: "WhatsApp", href: "https://wa.me/94784723654" },
-  { label: "Instagram", href: "https://www.instagram.com/tenuka22/" },
-] as const;
-
 // Fixed names: Intl abbreviates months differently per engine ("Sept", "Sep"),
 // which would make the prerendered text differ from the browser's.
 const MONTHS = [

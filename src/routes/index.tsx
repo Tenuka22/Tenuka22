@@ -1,125 +1,109 @@
+import {
+  IconBrandGithub,
+  IconBrandInstagram,
+  IconBrandLinkedin,
+  IconMail,
+} from "@tabler/icons-react";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { LiveSites } from "@/components/live-sites";
+import { ChromaticTextReveal } from "@/components/motion/chromatic-text-reveal";
 import { ProjectIndex } from "@/components/project-index";
-import { EMAIL, PROFILES, pageHead } from "@/lib/site";
+import { AboutSection } from "@/components/sections/about-section";
+import { ContactSection } from "@/components/sections/contact-section";
+import { ProjectsSection } from "@/components/sections/projects-section";
+import { SkillsSection } from "@/components/sections/skills-section";
+import { pageHead } from "@/lib/site";
 
-const Hero = () => (
-  <section className="bg-marker text-on-marker">
-    <div className="shell grid items-end gap-x-12 gap-y-10 pt-10 pb-14 sm:pt-16 lg:grid-cols-[1fr_auto] lg:pt-24 lg:pb-0">
-      <div className="lg:pb-24">
-        <h1 className="max-w-[15ch] text-[clamp(2.75rem,7.2vw,5.75rem)] leading-[0.98] font-extrabold tracking-[-0.035em]">
-          I build online shops, school systems and developer tools.
-        </h1>
-        <p className="mt-7 max-w-[46ch] text-lg leading-relaxed sm:text-xl">
-          I&apos;m Tenuka, a website developer and systems engineer in Sri
-          Lanka. Every project here has a short spec: who it is for, what it had
-          to do, and how I built it.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 font-semibold">
-          <a
-            href="#projects"
-            className="bg-on-marker flex min-h-12 items-center rounded-md px-6 text-white transition-transform hover:-translate-y-0.5 active:translate-y-0"
-          >
-            See the work
-          </a>
-          <a
-            href={`mailto:${EMAIL}`}
-            className="link flex min-h-12 items-center"
-          >
-            Email me
-          </a>
+const SOCIAL_LINKS = [
+  {
+    icon: IconBrandGithub,
+    label: "GitHub",
+    href: "https://github.com/Tenuka22",
+  },
+  {
+    icon: IconBrandLinkedin,
+    label: "LinkedIn",
+    href: "https://linkedin.com/in/tenuka-omaljith-31b61538a",
+  },
+  {
+    icon: IconBrandInstagram,
+    label: "Instagram",
+    href: "https://www.instagram.com/tenuka22/",
+  },
+  {
+    icon: IconMail,
+    label: "Email",
+    href: "mailto:tenukaomaljith2009@gmail.com",
+  },
+] as const;
+
+const App = () => (
+  <main id="main" className="relative flex min-h-svh flex-col">
+    <section
+      id="home"
+      className="relative flex min-h-svh w-full flex-col overflow-hidden"
+    >
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-10 px-6 pt-28 pb-16 sm:px-12">
+        <div className="flex flex-col items-start gap-6 pt-14">
+          <div className="@container w-full">
+            <ChromaticTextReveal
+              prefix="Tenuka Omaljith,"
+              words={[
+                "Website Developer",
+                "Systems Engineer.",
+                "Backend Architect.",
+              ]}
+              startOnView={false}
+              className="text-foreground shrink-0 flex-col [font-size:clamp(1.25rem,7.8cqw,3rem)] leading-[1.12] font-medium tracking-[-0.1rem]"
+            />
+          </div>
+
+          <p className="text-muted-foreground max-w-md text-sm leading-relaxed sm:text-base">
+            I build fast, clean and meaningful web applications. Passionate
+            about modern technologies, design and solving real problems.
+          </p>
+
+          <div className="flex items-center gap-3">
+            {SOCIAL_LINKS.map(({ icon: Icon, label, href }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                className="border-border bg-background/85 text-foreground hover:bg-accent flex size-9 items-center justify-center rounded-full border transition-colors"
+              >
+                <Icon className="size-4" />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-auto flex flex-row gap-4">
+          <span className="bg-border h-8 w-px" />
+          <span className="flex flex-row gap-2">
+            Scroll to explore
+            <span aria-hidden>↓</span>
+          </span>
         </div>
       </div>
-      <img
-        src="/logo.svg"
-        alt=""
-        width={380}
-        height={380}
-        className="hidden w-[clamp(18rem,29vw,25rem)] lg:block"
-      />
-    </div>
-  </section>
-);
+    </section>
 
-const About = () => (
-  <section id="about" className="border-line border-t">
-    <div className="shell grid gap-x-16 gap-y-8 py-20 md:grid-cols-[1fr_1.6fr] lg:py-28">
-      <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-        About Tenuka
-      </h2>
-      <div className="max-w-[62ch] space-y-5 text-lg leading-relaxed">
-        <p>
-          Most of my work is full storefronts, admissions and administration
-          systems, and the backend services behind them. I usually write
-          TypeScript, React and Go, and deploy on Cloudflare.
-        </p>
-        <p>
-          I pick boring, maintainable solutions over clever ones, and ship small
-          reviewed changes instead of large rewrites. I want the last commit to
-          be as careful as the first.
-        </p>
-        <p>
-          I&apos;m open to freelance and full-time work, and I work from Sri
-          Lanka (UTC+5:30).
-        </p>
-      </div>
-    </div>
-  </section>
-);
-
-const Contact = () => (
-  <footer id="contact" className="bg-marker text-on-marker">
-    <div className="shell py-20 lg:py-28">
-      <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-        Tell me what you need built
-      </h2>
-      <p className="mt-4 max-w-[50ch] text-lg leading-relaxed">
-        Email is the fastest way to reach me. I reply within a day.
-      </p>
-      <a
-        href={`mailto:${EMAIL}`}
-        className="link mt-8 inline-block text-[clamp(1.125rem,4.6vw,3.25rem)] leading-tight font-bold tracking-tight"
-      >
-        {EMAIL}
-      </a>
-      <ul className="mt-10 flex flex-wrap gap-x-8 font-medium">
-        {PROFILES.map(({ label, href }) => (
-          <li key={label}>
-            <a
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              className="link flex min-h-11 items-center"
-            >
-              {label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </footer>
-);
-
-const Home = () => (
-  <>
-    <main id="main">
-      <Hero />
-      <LiveSites />
-      <ProjectIndex />
-      <About />
-    </main>
-    <Contact />
-  </>
+    <AboutSection />
+    <ProjectsSection />
+    <ProjectIndex />
+    <SkillsSection />
+    <ContactSection />
+  </main>
 );
 
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
-      title: "Tenuka Omaljith, website developer and systems engineer",
+      title: "Tenuka Omaljith — Website Developer & Systems Engineer",
       description:
-        "Online shops, school systems and developer tools built by Tenuka Omaljith in Sri Lanka, each with a short interactive spec of what it does and how it was built.",
+        "Portfolio of Tenuka Omaljith: website development, systems engineering and backend architecture, with an interactive spec for every project.",
       path: "/",
     }),
-  component: Home,
+  component: App,
 });
