@@ -9,7 +9,7 @@ import { SrsRequirements } from "@/components/srs-requirements";
 import { PROJECTS } from "@/data/projects";
 import { AREAS, loadSrs } from "@/data/srs";
 import type { Srs } from "@/data/srs";
-import { formatMonth, pageHead } from "@/lib/site";
+import { AUTHOR, formatMonth, pageHead, SITE_URL } from "@/lib/site";
 
 const Fact = ({
   term,
@@ -176,6 +176,13 @@ export const Route = createFileRoute("/work/$slug")({
           title: `${loaderData.title}: what it does and how it was built`,
           description: loaderData.summary,
           path: `/work/${params.slug}`,
+          jsonLd: {
+            "@type": "CreativeWork",
+            name: loaderData.title,
+            description: loaderData.summary,
+            url: loaderData.live ?? `${SITE_URL}/work/${params.slug}`,
+            author: AUTHOR,
+          },
         })
       : {},
   component: SrsPage,

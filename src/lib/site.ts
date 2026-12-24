@@ -1,4 +1,12 @@
 export const SITE_URL = "https://tenu22.dev";
+
+/** The same author block InviteMe carries, so search engines tie the two sites to one person. */
+export const AUTHOR = {
+  "@type": "Person",
+  name: "Tenuka Omaljith",
+  url: SITE_URL,
+  sameAs: ["https://github.com/Tenuka22"],
+};
 // Fixed names: Intl abbreviates months differently per engine ("Sept", "Sep"),
 // which would make the prerendered text differ from the browser's.
 const MONTHS = [
@@ -28,12 +36,26 @@ export const pageHead = ({
   description,
   path,
   image = "/og-image.png",
+  jsonLd,
 }: {
   title: string;
   description: string;
   path: string;
   image?: string;
+  /** Structured data for search engines, without the context line. */
+  jsonLd?: object;
 }) => ({
+  scripts: jsonLd
+    ? [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            ...jsonLd,
+          }),
+        },
+      ]
+    : [],
   meta: [
     { title },
     { name: "description", content: description },

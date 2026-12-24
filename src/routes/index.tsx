@@ -12,7 +12,8 @@ import { AboutSection } from "@/components/sections/about-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
 import { SkillsSection } from "@/components/sections/skills-section";
-import { pageHead } from "@/lib/site";
+import { PROJECTS } from "@/data/projects";
+import { AUTHOR, pageHead } from "@/lib/site";
 
 const SOCIAL_LINKS = [
   {
@@ -104,6 +105,15 @@ export const Route = createFileRoute("/")({
       description:
         "Portfolio of Tenuka Omaljith: website development, systems engineering and backend architecture, with an interactive spec for every project.",
       path: "/",
+      jsonLd: {
+        ...AUTHOR,
+        jobTitle: "Website Developer and Systems Engineer",
+        owns: PROJECTS.flatMap((project) =>
+          project.url
+            ? [{ "@type": "WebSite", name: project.title, url: project.url }]
+            : []
+        ),
+      },
     }),
   component: App,
 });

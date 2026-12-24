@@ -1,0 +1,19 @@
+# Tenuka Omaljith
+
+> Website developer and systems engineer in Sri Lanka. Portfolio with an interactive spec for every project.
+
+- Site: https://tenu22.dev
+- GitHub: https://github.com/Tenuka22
+
+## Projects
+
+- [Play Tech Store](https://tenu22.dev/work/playtechstore): E-commerce storefront for a Sri Lankan computer hardware retailer, covering catalog browsing, order tracking and island-wide delivery messaging for day-to-day retail traffic. Live at https://playtechstore.lk/
+- [Luna Barro](https://tenu22.dev/work/lunabarro): Editorial commerce site for a handmade ceramics studio, built around a calm, slow-living aesthetic with collection browsing, gifting flows and a wholesale enquiry path for hotels and retailers. Live at https://lunabarro.com/
+- [St. Aloysius' College](https://tenu22.dev/work/aloysiuscollege): Umbrella programme of work for a 130-year-old school in Galle: the public college site, the Grade 1 admissions portal and the internal systems sitting behind them, built as one coherent platform rather than three unrelated builds. Live at https://aloysiuscollege.lk/
+- [School Management System](https://tenu22.dev/work/aloysiusmgmt): Authenticated internal platform for St. Aloysius' College, Galle, covering attendance, examinations, results, timetables, leave and fees in one place for staff, students and parents. Live at https://mgmt.aloysiuscollege.lk/
+- [St. Aloysius' College Admissions](https://tenu22.dev/work/aloysiusadmissions): Public-facing admissions portal for St. Aloysius' College, handling Grade 1 admissions resources, the admissions schedule and a live interview schedule for parents and guardians. Live at https://admissions.aloysiuscollege.lk/
+- [BYTE QUEST](https://tenu22.dev/work/bytequest): Programme site for BYTE QUEST, a three-month inter-school innovation and coding programme run by the St. Aloysius' College Old Boys' Association, covering the twelve-week journey, the junior and senior divisions, milestones, mentors, partners and volunteer sign-ups. Live at https://bytequest.aloysiuscollege.lk/
+- [Lithon](https://tenu22.dev/work/lithon): Open-source language and compiler that reads like Python but compiles to dependency-free x86-64 native code via a hand-rolled JIT, with a static type-flow verifier and an interpreter tier used as a correctness oracle. Live at https://project-lithon.github.io/Lithon/
+- [Stephan's Tyre Mart](https://tenu22.dev/work/stephanstyremart): Storefront for a tyre and automotive service business, covering the product catalog, service listings and contact/enquiry flow for walk-in and phone customers. Live at https://stephanstyremart.com/
+- [samar.sol](https://tenu22.dev/work/samarsol): Sri Lankan fashion brand storefront for handcrafted kurta, saree, suit sets and accessories, with a full catalogue, size finder, wishlist, cart and an order-request checkout priced in LKR. Live at https://samar-sol.club/
+- [InviteMe](https://tenu22.dev/work/inviteme): Wedding invitation platform for Sri Lankan couples: build a designed invitation in minutes, add guests party by party, send each a personal link over WhatsApp and watch opens and RSVPs live from the dashboard. Live at https://invite-me.tenu22.dev/
